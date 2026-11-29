@@ -1,0 +1,42 @@
+name: Bug report / Сообщить об ошибке
+description: Report a problem in SysAdmin Hub / Сообщите о проблеме
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include passwords, public IPs, private hostnames, personal data, or workspace backups.
+        Не указывайте пароли, публичные IP, внутренние имена серверов, личные данные и резервные копии.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened? / Что произошло?
+      description: Describe the problem clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Как повторить?
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: App version / Версия приложения
+      placeholder: "1.0.0"
+    validations:
+      required: false
+  - type: input
+    id: android
+    attributes:
+      label: Android version / Версия Android
+    validations:
+      required: false
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Как должно работать?
+    validations:
+      required: false
