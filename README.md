@@ -1,73 +1,102 @@
 # SysAdmin Hub
 
-**A personal workspace for system administrators.** Keep infrastructure notes, server hardware profiles, maintenance routines, scripts, and tasks together in one Android app.
+**A clean, local-first Android workspace for system administrators.**  
+**Лаконичное Android-приложение для системных администраторов с локальным хранением данных.**
 
-> SysAdmin Hub is designed to work locally on your device. It does not require an account or a hosted backend.
+[English](#english) · [Русский](#русский)
 
-## Features
+---
 
-- **Tasks & projects** — organize work into sections, set priorities, track progress, and search tasks and notes.
-- **Server inventory** — create detailed profiles for servers and network devices, including CPU, RAM, motherboard, GPU, storage, OS, IP address, services, and notes.
-- **Maintenance routines** — document recurring and manual maintenance tasks.
-- **Script library** — store and organize PowerShell, CMD, and other operational snippets.
-- **Backup & restore** — export and import your workspace as a JSON backup.
+## English
+
+SysAdmin Hub brings everyday sysadmin work into one private workspace on your Android device. Keep tasks, server and hardware profiles, maintenance routines, and scripts organized — without creating an account or relying on a cloud service.
+
+### Features
+- **Tasks & projects** — sections, priorities, progress tracking, and task search.
+- **Server inventory** — detailed profiles for servers and network devices: CPU, RAM, motherboard, GPU, storage, OS, IP addresses, services, and notes.
+- **Maintenance** — recurring and manual maintenance routines.
+- **Scripts** — organize PowerShell, CMD, and other operational snippets.
+- **Backup & restore** — export and import your workspace as a JSON file.
 - **Share to import** — send text from another Android app into the import flow.
-- **Local-first storage** — your workspace stays in the app's local storage unless you export or share it.
+- **Local-first** — your workspace stays on your device unless you export or share it.
 
-## Download
+### Download
+Get the latest install file from [Releases](../../releases). Test builds are available under **Actions → latest successful build → Artifacts**.
 
-Open the [Releases](../../releases) page and download the latest APK.
+APK files use this naming format: `SysAdmin-Hub-v1.0.0.apk`.
 
-For test builds, open **Actions**, select the latest successful **Build Android APK** run, and download the `sysadmin-hub-apk` artifact.
+### Getting started
+1. Install the APK (Android 7.0 / API 24 or newer).
+2. Open SysAdmin Hub.
+3. Add your first task, server, routine, or script.
+4. Export a backup regularly and keep it somewhere safe.
 
-## Screenshots
+The public edition starts with an empty workspace. It contains no private company infrastructure or personal records.
 
-Screenshots will be added here as the public UI is finalized.
-
-## Getting started
-
-1. Install the APK on an Android device (Android 7.0 / API 24 or newer).
-2. Open **SysAdmin Hub**.
-3. Add your first task, server, maintenance routine, or script.
-4. Use **Backup** to export your workspace regularly.
-
-The public edition starts with an empty workspace. No company infrastructure, server names, addresses, scripts, or personal task data are included in its default dataset.
-
-## Build from source
-
-Requirements:
-- JDK 17
-- Android SDK 35
-- Gradle 8.7
-
-Build a debug APK:
+### Build from source
+Requirements: JDK 17, Android SDK 35, Gradle 8.7.
 
 ```bash
 gradle assembleDebug
 ```
 
-The APK is created at:
+GitHub Actions builds an APK on every push to `main`. Pushing a version tag such as `v1.0.0` creates a GitHub Release with the versioned APK attached.
 
+### Privacy
+The app is local-first and does not include analytics, advertising SDKs, account registration, or a remote sync service. Data is stored locally by the Android WebView.
+
+**Keep backups private:** exported JSON files may contain sensitive infrastructure details.
+
+### Contributing
+Bug reports, feature ideas, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### License
+MIT — see [LICENSE](LICENSE).
+
+---
+
+## Русский
+
+**SysAdmin Hub** — рабочее пространство системного администратора на Android. Задачи, оборудование, регламенты, резервное копирование и скрипты собраны в одном приложении. Без регистрации, обязательного облака и привязки к конкретной компании.
+
+### Возможности
+- **Задачи и проекты** — разделы, приоритеты, контроль прогресса и поиск по задачам.
+- **Серверы и оборудование** — карточки серверов и сетевых устройств с характеристиками: процессор, ОЗУ, материнская плата, видеокарта, накопители, ОС, IP-адреса, службы и заметки.
+- **Регламенты** — плановые и ручные процедуры обслуживания.
+- **Скрипты** — библиотека PowerShell, CMD и других команд.
+- **Резервное копирование** — экспорт и восстановление рабочего пространства в формате JSON.
+- **Импорт через «Поделиться»** — передача текста из других Android-приложений.
+- **Локальное хранение** — данные остаются на устройстве, пока пользователь сам не экспортирует или не отправит их.
+
+### Скачать
+Откройте раздел [Releases](../../releases) и скачайте последнюю версию APK. Тестовые сборки находятся в **Actions → последняя успешная сборка → Artifacts**.
+
+Файл установки называется по единому формату: `SysAdmin-Hub-v1.0.0.apk`.
+
+### Начало работы
+1. Установите APK (Android 7.0 / API 24 или новее).
+2. Запустите SysAdmin Hub.
+3. Добавьте свои задачи, серверы, регламенты или скрипты.
+4. Периодически создавайте резервную копию и храните её в безопасном месте.
+
+Публичная версия запускается с пустым рабочим пространством. В ней нет данных компании, личных записей или заранее заполненной инфраструктуры.
+
+### Сборка из исходников
+Понадобятся JDK 17, Android SDK 35 и Gradle 8.7.
+
+```bash
+gradle assembleDebug
 ```
-app/build/outputs/apk/debug/app-debug.apk
-```
 
-GitHub Actions builds the APK automatically on pushes and can publish a GitHub Release when a version tag such as `v1.0.0` is pushed.
+GitHub Actions автоматически собирает APK после каждого обновления ветки `main`. Если отправить тег версии, например `v1.0.0`, GitHub создаст релиз и приложит к нему APK с названием версии.
 
-## Privacy
+### Конфиденциальность
+Приложение работает локально: в нём нет аналитики, рекламных SDK, регистрации аккаунта или удалённой синхронизации. Данные хранятся локально в Android WebView.
 
-SysAdmin Hub is local-first. The app does not include analytics, advertising SDKs, account registration, or a remote sync service. Data is stored locally by the Android WebView and can be exported by the user.
+**Важно:** резервные JSON-файлы могут содержать конфиденциальные сведения об инфраструктуре. Не публикуйте и не передавайте их посторонним.
 
-**Important:** JSON backups may contain sensitive infrastructure details. Store exported backups securely and share them only with trusted people.
+### Участие в проекте
+Сообщения об ошибках, идеи и pull request приветствуются. Перед отправкой изменений ознакомьтесь с [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Language
-
-The repository documentation is in English. The current app interface is in Russian; English UI localization is planned.
-
-## Contributing
-
-Bug reports, feature ideas, and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
-
-## License
-
-Released under the [MIT License](LICENSE).
+### Лицензия
+MIT — подробности в файле [LICENSE](LICENSE).
