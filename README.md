@@ -53,6 +53,15 @@ Bug reports, feature ideas, and pull requests are welcome. See [CONTRIBUTING.md]
 ### License
 MIT — see [LICENSE](LICENSE).
 
+
+### Feedback & support / Обратная связь
+
+- **Report a bug / Сообщить об ошибке:** [Open a bug report](../../issues/new?template=bug_report.yml).
+- **Suggest a feature / Предложить улучшение:** [Request a feature](../../issues/new?template=feature_request.yml).
+- **All feedback / Все обращения:** [GitHub Issues](../../issues).
+
+Please do not post passwords, public IPs, private hostnames, screenshots with personal data, or exported workspace backups. / Не публикуйте пароли, публичные IP, внутренние имена серверов, личные данные на скриншотах и резервные копии приложения.
+
 ---
 
 ## Русский
@@ -94,6 +103,14 @@ GitHub Actions автоматически собирает APK после каж
 Приложение работает локально: в нём нет аналитики, рекламных SDK, регистрации аккаунта или удалённой синхронизации. Данные хранятся локально в Android WebView.
 
 **Важно:** резервные JSON-файлы могут содержать конфиденциальные сведения об инфраструктуре. Не публикуйте и не передавайте их посторонним.
+
+### Обратная связь и поддержка
+
+- **Сообщить об ошибке:** [Создать сообщение об ошибке](../../issues/new?template=bug_report.yml).
+- **Предложить функцию:** [Предложить улучшение](../../issues/new?template=feature_request.yml).
+- **Все обращения:** [Раздел Issues](../../issues).
+
+Пожалуйста, не публикуйте пароли, публичные IP-адреса, внутренние имена серверов, скриншоты с личными данными и резервные копии рабочего пространства.
 
 ### Участие в проекте
 Сообщения об ошибках, идеи и pull request приветствуются. Перед отправкой изменений ознакомьтесь с [CONTRIBUTING.md](CONTRIBUTING.md).
