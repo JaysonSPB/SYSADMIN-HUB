@@ -1,0 +1,24 @@
+name: Feature request / Предложить функцию
+description: Suggest an improvement / Предложите улучшение
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to add? / Что хотите добавить?
+      description: Describe your idea.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve? / Какую проблему это решит?
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: How should it work? / Как это должно работать?
+    validations:
+      required: false
