@@ -66,7 +66,16 @@ jobs:
           APK_NAME: ${{ steps.apk.outputs.name }}
         run: |
           if gh release view v1.1.2-beta >/dev/null 2>&1; then
-            echo "Beta release already exists; keeping original APK."
+            # One-time replacement of the original 1.1.2 beta with the device-icon fix.
+            OLD_SHA="5a9c6731fab606147f501ca073682c32e9c59a16"
+            TAG_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.1.2-beta" --jq .object.sha)"
+            if [ "$TAG_SHA" = "$OLD_SHA" ]; then
+              gh release upload v1.1.2-beta "app/build/outputs/apk/debug/$APK_NAME" --clobber
+              gh release edit v1.1.2-beta --title "SysAdmin Hub 1.1.2 Beta" --notes-file RELEASE-1.1.2-beta.md --prerelease
+              git push --force-with-lease="refs/tags/v1.1.2-beta:$OLD_SHA" origin "$GITHUB_SHA:refs/tags/v1.1.2-beta"
+            else
+              echo "Updated beta already published; keeping its APK."
+            fi
           else
             gh release create v1.1.2-beta "app/build/outputs/apk/debug/$APK_NAME" --target "$GITHUB_SHA" --title "SysAdmin Hub 1.1.2 Beta" --notes-file RELEASE-1.1.2-beta.md --prerelease
           fi
