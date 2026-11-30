@@ -1448,7 +1448,7 @@
         if (taskStatusFilter === 'done' && !t.done) return false;
         if (taskStatusFilter === 'important' && (t.done || !['Важно','Срочно'].includes(t.priority))) return false;
         if (qTokens.length) {
-          const haystack = normalizeSearch([t.text, t.note, t.priority, g.title].filter(Boolean).join(' '));
+          const haystack = normalizeSearch([t.text, t.note, t.priority, g.title, t.due, (state.nodes.find(n=>n.id===t.nodeId)||{}).name, JSON.stringify(t.subtasks||[])].filter(Boolean).join(' '));
           if (!qTokens.every(token => haystack.includes(token))) return false;
         }
         return true;
@@ -1490,6 +1490,9 @@
                   <div class="task-text">${esc(t.text)}</div>
                   ${pBadge ? `<div class="task-tags">${pBadge}</div>` : ''}
                   ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
+                  ${t.nodeId && state.nodes.some(n=>n.id===t.nodeId)?`<div class="hub-caption" style="color:${nodeColor(state.nodes.find(n=>n.id===t.nodeId))}">${esc(state.nodes.find(n=>n.id===t.nodeId).name)}</div>`:""}
+                  ${t.due?`<div class="hub-caption">Срок: ${esc(t.due)}</div>`:""}
+                  ${Array.isArray(t.subtasks)&&t.subtasks.length?`<div class="hub-caption">Подзадачи: ${t.subtasks.filter(x=>x.done).length}/${t.subtasks.length}</div>`:""}
                 </div>
                 <button type="button" class="icon-btn" data-edit-task="${t.id}" title="Изменить задачу">${editIconSvg()}</button>
               </div>
@@ -1758,12 +1761,24 @@
         <label>Описание / заметки (необязательно)</label>
         <textarea id="mTaskNote" style="min-height:60px;" placeholder="IP, пути, команды, детали...">${t ? esc(t.note) : ''}</textarea>
       </div>
+      <div class="field"><label>Связанное оборудование</label><select id="mTaskNode"><option value="">Без привязки</option>${state.nodes.map(n=>`<option value="${esc(n.id)}" ${t && t.nodeId===n.id?"selected":""}>${esc(n.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>Срок выполнения</label><input type="date" id="mTaskDue" value="${t?esc(t.due):""}"></div>
+      <div class="field"><label>Подзадачи</label><div id="mSubtasks"></div><button type="button" class="btn-pill" id="mAddSubtask">+ Подзадача</button></div>
       <div class="modal-actions">
         <button type="button" class="btn-full primary" id="mTaskSave">Сохранить</button>
         ${t ? `<button type="button" class="btn-full danger" id="mTaskDel">Удалить задачу</button>` : ''}
       </div>
     `);
 
+    let subtasks=Array.isArray(t?.subtasks)?t.subtasks.map(x=>({...x})):[];
+    function drawSubtasks(){
+      const root=document.getElementById('mSubtasks');
+      root.innerHTML=subtasks.map((x,i)=>'<div class="hub-setting"><input type="checkbox" aria-label="Выполнено" data-sub-check="'+i+'" '+(x.done?'checked':'')+'><input style="flex:1;max-width:none" data-sub-text="'+i+'" value="'+esc(x.text)+'" placeholder="Подзадача"><button type="button" class="icon-btn" data-sub-remove="'+i+'">✕</button></div>').join('');
+      root.querySelectorAll('[data-sub-check]').forEach(e=>e.onchange=()=>{subtasks[Number(e.dataset.subCheck)].done=e.checked});
+      root.querySelectorAll('[data-sub-text]').forEach(e=>e.oninput=()=>{subtasks[Number(e.dataset.subText)].text=e.value});
+      root.querySelectorAll('[data-sub-remove]').forEach(e=>e.onclick=()=>{subtasks.splice(Number(e.dataset.subRemove),1);drawSubtasks()});
+    }
+    drawSubtasks();document.getElementById('mAddSubtask').onclick=()=>{subtasks.push({text:'',done:false});drawSubtasks();};
     const toggleBtn = document.getElementById('mToggleNewCat');
     toggleBtn.onclick = () => {
       isNewCategory = !isNewCategory;
@@ -1788,13 +1803,15 @@
         groupId = newGroup.id;
       }
 
+      const extras={nodeId:document.getElementById('mTaskNode').value,due:document.getElementById('mTaskDue').value,subtasks:subtasks.filter(x=>x.text.trim())};
       if (t) {
+        Object.assign(t,extras);
         t.groupId = groupId;
         t.text = text;
         t.priority = priority;
         t.note = note;
       } else {
-        state.tasks.push({ id: 't_' + Date.now(), groupId, text, priority, note, done: false });
+        state.tasks.push({ id: 't_' + Date.now(), groupId, text, priority, note, done: false, ...extras });
       }
       saveState();
       closeModal();
@@ -1841,7 +1858,7 @@
       </div>
       <div class="field"><label>IP / Адрес подключения</label><input type="text" id="mNodeIp" value="${val('ip')}" placeholder="192.0.2.10"></div>
 
-      <div class="field"><label>Цвет устройства</label><input type="color" id="mNodeColor" value="${nodeColor(node)}"></div>
+      <div class="field"><label>Цвет устройства</label><input type="color" id="mNodeColor" value="${node ? nodeColor(node) : palette[state.nodes.length%palette.length]}"></div>
       <div class="node-form-section">Характеристики оборудования</div>
       <div class="field"><label>Процессор (CPU)</label><input type="text" id="mNodeCpu" value="${val('cpu')}" placeholder="Например: Intel Xeon / AMD EPYC"></div>
       <div class="field"><label>Оперативная память (RAM)</label><input type="text" id="mNodeRam" value="${val('ram')}" placeholder="Например: 32 ГБ DDR4 ECC"></div>
@@ -2083,6 +2100,7 @@
       </div>
       <div class="modal-actions">
         <button type="button" class="btn-full" id="bApplyPaste">Применить вставленный JSON</button>
+        <button type="button" class="btn-full" id="bUndoRestore">Отменить последнее восстановление</button>
         <button type="button" class="btn-full danger" id="bClearAll">Очистить всё (пустой лист)</button>
         <button type="button" class="btn-full danger" id="bResetDefault">Сбросить к исходным данным</button>
       </div>
@@ -2126,7 +2144,9 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed.groups || !parsed.tasks) throw new Error('bad');
+          if (!Array.isArray(parsed.groups) || !Array.isArray(parsed.tasks)) throw new Error('bad');
+          if(!confirm('Заменить текущее рабочее пространство содержимым файла?'))return;
+          try{localStorage.setItem(STORAGE_KEY+'_before_restore',JSON.stringify(state));}catch(e){}
           state = normalizeWorkspace(parsed);
           saveState();
           closeModal();
@@ -2144,7 +2164,9 @@
       if (!raw) { showToast('Вставьте текст JSON'); return; }
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed.groups || !parsed.tasks) throw new Error('bad');
+        if (!Array.isArray(parsed.groups) || !Array.isArray(parsed.tasks)) throw new Error('bad');
+        if(!confirm('Заменить текущее рабочее пространство содержимым JSON?'))return;
+        try{localStorage.setItem(STORAGE_KEY+'_before_restore',JSON.stringify(state));}catch(e){}
         state = normalizeWorkspace(parsed);
         saveState();
         closeModal();
@@ -2155,6 +2177,7 @@
       }
     };
 
+    document.getElementById('bUndoRestore').onclick=()=>{try{const old=localStorage.getItem(STORAGE_KEY+'_before_restore');if(!old){showToast('Предыдущая копия отсутствует');return;}if(!confirm('Вернуть данные до последнего восстановления?'))return;state=normalizeWorkspace(JSON.parse(old));saveState();localStorage.removeItem(STORAGE_KEY+'_before_restore');closeModal();render();showToast('Предыдущие данные восстановлены');}catch(e){showToast('Не удалось восстановить данные');}};
     let clearConfirm = false;
     const clearBtn = document.getElementById('bClearAll');
     clearBtn.onclick = () => {
@@ -2287,7 +2310,7 @@
           group: String(t.group || t.section || t.category || '').trim(),
           text,
           priority: normalizePriority(t.priority || t.tag),
-          note: String(t.note || t.comment || '').trim(),
+          note: String(t.note || t.description || t.comment || '').trim(),
           done: Boolean(t.done)
         });
       };
@@ -2301,6 +2324,7 @@
           selected: true,
           title,
           tag: String(s.tag || 'PowerShell').trim(),
+          description: String(s.description || s.note || '').trim(),
           node: String(s.node || '').trim(),
           code
         });
@@ -2332,6 +2356,8 @@
           ip: String(n.ip || '').trim(),
           role: String(n.role || '').trim(),
           status: n.status || 'В работе',
+          ...Object.fromEntries(['cpu','ram','motherboard','gpu','disks','os','virtualization'].map(k=>[k,String(n[k]||'').trim()])),
+          color: /^#[0-9a-f]{6}$/i.test(n.color||'')?n.color:'',
           hardware: String(n.hardware || '').trim(),
           storage: String(n.storage || '').trim(),
           note: String(n.note || '').trim()
@@ -2602,6 +2628,7 @@
             tag: item.tag || 'PowerShell',
             node: item.node || '',
             scheduleId: '',
+            description: item.description || '',
             code: item.code
           });
           addedScripts++;
@@ -2624,6 +2651,7 @@
             ip: item.ip || '',
             role: item.role || '',
             status: item.status || 'В работе',
+            ...Object.fromEntries(['cpu','ram','motherboard','gpu','disks','os','virtualization','color'].map(k=>[k,item[k]||''])),
             hardware: item.hardware || '',
             storage: item.storage || '',
             note: item.note || ''
