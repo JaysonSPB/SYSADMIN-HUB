@@ -1112,6 +1112,7 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
 .task-create-wide{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--accent);color:#10222f;border-radius:12px;font-weight:700;font-size:14px;margin:0 0 14px}.task-project-add{flex:0 0 32px;width:32px;height:40px;display:grid;place-items:center;color:var(--project-color);background:var(--card-inner);border-radius:8px}.task-project-head{gap:5px}.task-project-more{width:26px}.task-project-icon{overflow:hidden}.task-project-icon img{width:100%;height:100%;object-fit:cover}.task-project-name{overflow-wrap:anywhere}.task-wizard .field{margin-bottom:13px}.task-wizard .field input,.task-wizard .field textarea,.task-wizard .field select{background:var(--card);border-radius:10px}.task-choice{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border-radius:11px;padding:12px;margin:0 0 8px;min-height:48px}.task-choice .hub-row-main{flex:1;min-width:0;overflow-wrap:anywhere}.task-choice .task-small-icon{flex-shrink:0}.task-wizard .task-choice .task-project-icon{width:36px;height:36px}.project-icons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.project-icons button{min-width:0;aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--card);display:grid;place-items:center;color:var(--muted)}.project-icons button.active{border-color:var(--project-color);color:var(--project-color);background:var(--card-inner)}.project-icons svg{width:22px;height:22px}.project-colors{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.project-colors button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;display:grid;place-items:center;color:#10222f}.project-colors button.active{border-color:var(--text)}.project-preview{margin:12px 0}.task-priorities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.task-priorities button{padding:10px 1px;font-size:11px;border:1px solid transparent;background:var(--card);border-radius:9px;color:var(--muted)}.task-priorities button.active{border-color:var(--accent);color:var(--accent)}.task-priorities button[data-priority="Важно"]{color:var(--amber)}.task-priorities button[data-priority="Срочно"]{color:var(--red)}.task-inline-field{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--border);padding:8px 0}.task-inline-field .hub-row-main{flex:1;min-width:0}.task-inline-field input[type=date]{max-width:145px;min-width:0;background:var(--card);border:0}.task-inline-field button{min-width:0}.task-inline-field .task-small-icon{color:var(--muted);flex-shrink:0}.task-node-panel{background:var(--card);padding:10px;border-radius:12px;margin:6px 0}.task-node-panel .task-choice{padding:8px 4px;margin:0;background:transparent;border-bottom:1px solid var(--border)}.task-checklist-title{display:flex;align-items:center;gap:8px;margin:18px 0 8px}.task-checklist-title strong{flex:1}.task-checklist-edit{display:flex;align-items:center;gap:7px;margin:6px 0}.task-checklist-edit input[type=checkbox]{width:19px;height:19px;flex:0 0 19px;accent-color:var(--green)}.task-checklist-edit input[type=text]{min-width:0;flex:1;background:var(--card);border:0}.task-checklist-edit button{flex:0 0 32px}.task-checklist-progress{height:4px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0 12px}.task-checklist-progress span{display:block;height:100%;background:var(--green);transition:width .2s}.task-link{display:flex;align-items:center;gap:6px;min-height:40px;color:var(--accent);font-size:13px}.task-wizard textarea{min-height:70px}.task-wizard .modal-actions{margin-top:14px}.task-detail-sub{min-height:32px}.task-detail-title{white-space:pre-wrap}.task-detail-inline{margin:10px 0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}.task-detail-inline button{color:var(--accent);text-align:left;overflow-wrap:anywhere}.task-wizard .modal-head{gap:8px}.task-wizard .modal-head .modal-title{flex:1}.task-wizard .modal-head .icon-btn{flex-shrink:0}.task-wizard .modal-head .icon-btn svg{width:19px}
 @media(max-width:350px){.task-project-head{padding:8px 6px;gap:3px}.task-project-toggle{gap:5px}.task-project-add{width:28px;flex-basis:28px}.task-project-more{width:23px}.task-project-count{font-size:10px}}
 </style>
+<style>.node-icon-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.node-icon-options button{min-width:0;padding:10px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--border);border-radius:11px;background:var(--card);color:var(--muted);font-size:10px;line-height:1.2;text-align:center;min-height:64px}.node-icon-options button.active{border-color:var(--node-color);color:var(--node-color);background:var(--card-inner)}.node-icon-options svg{width:24px;height:24px}.hub-glyph{flex-shrink:0}@media(max-width:350px){.node-icon-options{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 </head>
 <body>
 
@@ -1381,7 +1382,7 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
   }
   function nodeTile(n){
     const status=n.status||'Подготовка',st=status==='В работе'?'var(--green)':status==='Не работает'?'var(--red)':'var(--amber)';
-    return '<button class="hub-tile node-tile" style="--node-color:'+nodeColor(n)+'" data-hub-action="node" data-hub-id="'+esc(n.id)+'"><div class="hub-tile-top">'+glyph('nodes')+'<span class="hub-dot" style="background:'+st+'"></span></div><div><div class="hub-node-name">'+esc(n.name)+'</div><div class="hub-node-role">'+esc(n.role||n.os||'Устройство')+'</div></div><div class="hub-tile-top"><span class="hub-status">'+esc(status)+'</span><span class="hub-accent">↗</span></div></button>';
+    return '<button class="hub-tile node-tile" style="--node-color:'+nodeColor(n)+'" data-hub-action="node" data-hub-id="'+esc(n.id)+'"><div class="hub-tile-top">'+nodeGlyph(n)+'<span class="hub-dot" style="background:'+st+'"></span></div><div><div class="hub-node-name">'+esc(n.name)+'</div><div class="hub-node-role">'+esc(n.role||n.os||'Устройство')+'</div></div><div class="hub-tile-top"><span class="hub-status">'+esc(status)+'</span><span class="hub-accent">↗</span></div></button>';
   }
   function renderTools(c){
     c.innerHTML='<div class="section-title">Инструменты</div><div class="hub-section">Библиотека и обслуживание</div><div class="hub-grid">'+[['scripts','Скрипты',state.scripts.length],['schedules','Регламенты',state.schedules.length]].map(x=>'<button class="hub-tile" data-hub-action="tab" data-hub-id="'+x[0]+'"><div class="hub-tile-top">'+glyph('tools')+'<span class="hub-arrow">↗</span></div><div><div class="hub-number">'+x[2]+'</div><div class="hub-label">'+x[1]+'</div></div></button>').join('')+'</div>';
@@ -1422,6 +1423,11 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
 
 
   const taskIcons={
+    ups:'<rect x="4" y="6" width="16" height="14" rx="3"/><path d="M9 3h6m-2 5-4 5h4l-1 5 5-7h-5z"/>',
+    switch:'<rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2z"/>',
+    printer:'<path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/>',
+    laptop:'<rect x="4" y="3" width="16" height="13" rx="2"/><path d="m4 16-2 4h20l-2-4z"/>',
+    camera:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 5-3v10l-5-3"/><circle cx="10" cy="12" r="3"/>',
     router:'<rect x="3" y="12" width="18" height="8" rx="2"/><path d="M7 12V6m10 6V6M7 16h1m4 0h1m4 0h1M9 5a4 4 0 0 1 6 0"/>',
     network:'<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/>',
     shield:'<path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6zM8 12l3 3 5-6"/>',
@@ -1461,6 +1467,23 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
   const projectIconOptions=['folder','server','router','network','backup','disk','shield','power','monitor','cpu','terminal','cloud','wifi','wrench','settings'];
   function validProjectImage(v){return typeof v==='string'&&v.length<100000&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v);}
   function projectGlyph(g){return '<span class="task-project-icon">'+(validProjectImage(g?.image)?'<img alt="" src="'+esc(g.image)+'">':taskIcon(projectStyle(g).kind))+'</span>';}
+  const nodeIconOptions=[['server','Сервер'],['disk','Диск / NAS'],['router','Роутер'],['switch','Коммутатор'],['wifi','Wi-Fi'],['monitor','Компьютер'],['laptop','Ноутбук'],['ups','ИБП'],['printer','Принтер'],['camera','Камера'],['cloud','Облако'],['cpu','Другое']];
+  function nodeKind(n){
+    if(nodeIconOptions.some(x=>x[0]===n?.icon))return n.icon;
+    const q=normalizeSearch([n?.name,n?.role].filter(Boolean).join(' '));
+    if(/ибп|\bups\b/.test(q))return 'ups';
+    if(/\bnas\b|nas\d|хранилищ|диск|storage/.test(q))return 'disk';
+    if(/коммутатор|\bswitch\b/.test(q))return 'switch';
+    if(/роутер|маршрутизатор|mikrotik|router/.test(q))return 'router';
+    if(/wi-fi|wifi|точка доступа/.test(q))return 'wifi';
+    if(/ноутбук|laptop/.test(q))return 'laptop';
+    if(/принтер|printer/.test(q))return 'printer';
+    if(/камера|camera/.test(q))return 'camera';
+    if(/компьютер|workstation|\bpc\b/.test(q))return 'monitor';
+    if(/облако|cloud/.test(q))return 'cloud';
+    return 'server';
+  }
+  function nodeGlyph(n){return '<span class="hub-glyph" style="--node-color:'+nodeColor(n)+'">'+taskIcon(nodeKind(n))+'</span>';}
   function taskPriority(t){
     if(t.done||!t.priority||t.priority==='Обычная')return '';
     return '<span class="'+(t.priority==='Срочно'?'task-priority-urgent':t.priority==='Важно'?'task-priority-important':'')+'">'+taskIcon('flag')+esc(t.priority)+'</span>';
@@ -1475,7 +1498,7 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
     return '<div class="task-row '+(t.done?'done':'')+'" style="--project-color:'+projectStyle(g).color+'">'+
       '<button type="button" class="task-check" aria-label="'+(t.done?'Отметить невыполненной':'Выполнить задачу')+'" aria-pressed="'+Boolean(t.done)+'" data-task-check="'+esc(t.id)+'"><span class="task-check-mark">'+(t.done?taskIcon('check'):'')+'</span></button>'+
       '<button type="button" class="task-row-content" data-task-open="'+esc(t.id)+'">'+(context?'<span class="task-context">'+esc(g?.title||'Без проекта')+'</span>':'')+'<span class="task-row-title">'+esc(t.text)+'</span>'+(t.note?'<span class="task-row-preview">'+esc(t.note)+'</span>':'')+
-      '<span class="task-row-meta">'+taskPriority(t)+(node?'<span style="color:'+nodeColor(node)+'">'+taskIcon('server')+esc(node.name)+'</span>':'')+(t.due?'<span>'+taskIcon('calendar')+esc(t.due)+'</span>':'')+(subs.length?'<span>'+taskIcon('checks')+subs.filter(x=>x.done).length+'/'+subs.length+'</span>':'')+'</span></button>'+
+      '<span class="task-row-meta">'+taskPriority(t)+(node?'<span style="color:'+nodeColor(node)+'">'+taskIcon(nodeKind(node))+esc(node.name)+'</span>':'')+(t.due?'<span>'+taskIcon('calendar')+esc(t.due)+'</span>':'')+(subs.length?'<span>'+taskIcon('checks')+subs.filter(x=>x.done).length+'/'+subs.length+'</span>':'')+'</span></button>'+
       '<button type="button" class="task-more" data-task-menu="'+esc(t.id)+'" aria-label="Действия задачи">'+taskIcon('more')+'</button></div>';
   }
   function wireTaskRows(root,refresh,back){
@@ -1568,7 +1591,7 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
     const linkedTasks=state.tasks.filter(t=>t.nodeId===node.id);
     openModal(`
       <div class="modal-head">
-        <div><div class="modal-title">${esc(node.name)}</div><div class="node-detail-role">${esc(node.role || 'Назначение не указано')}</div></div>
+        <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">${nodeGlyph(node)}<div style="min-width:0"><div class="modal-title">${esc(node.name)}</div><div class="node-detail-role">${esc(node.role || 'Назначение не указано')}</div></div></div>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       <div class="node-detail-status"><span class="badge ${statusClass}">${esc(status)}</span> <button class="btn-pill" id="nodeFavorite">${node.favorite ? "★ Закреплён" : "☆ Закрепить"}</button><div class="hub-caption">Статус указан вручную</div></div>
@@ -1755,13 +1778,13 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
       function drawNodes(){
         panel.hidden=false;panel.className='task-node-panel';
         panel.innerHTML='<button type="button" class="task-choice" data-node-choice=""><span class="hub-row-main">Без привязки</span>'+(!d.nodeId?taskIcon('check'):'')+'</button>'+
-          state.nodes.map(n=>'<button type="button" class="task-choice" data-node-choice="'+esc(n.id)+'"><span style="color:'+nodeColor(n)+'">'+taskIcon('server')+'</span><span class="hub-row-main">'+esc(n.name)+'</span>'+(d.nodeId===n.id?taskIcon('check'):'')+'</button>').join('')+
+          state.nodes.map(n=>'<button type="button" class="task-choice" data-node-choice="'+esc(n.id)+'"><span style="color:'+nodeColor(n)+'">'+taskIcon(nodeKind(n))+'</span><span class="hub-row-main">'+esc(n.name)+'</span>'+(d.nodeId===n.id?taskIcon('check'):'')+'</button>').join('')+
           '<button type="button" class="task-link" id="taskNewNode">'+taskIcon('plus')+' Добавить устройство</button>';
         panel.querySelectorAll('[data-node-choice]').forEach(b=>b.onclick=()=>{d.nodeId=b.dataset.nodeChoice;label();panel.hidden=true});
         document.getElementById('taskNewNode').onclick=()=>{
-          panel.innerHTML='<div class="field"><label>Название устройства *</label><input id="quickNodeName" placeholder="Название"></div><div class="field"><label>Тип устройства</label><select id="quickNodeType">'+['Сервер','Роутер','Хранилище','Компьютер','Другое'].map(x=>'<option>'+x+'</option>').join('')+'</select></div><button type="button" class="btn-full primary" id="quickNodeSave">Создать и привязать</button><button type="button" class="task-link" id="quickNodeCancel">Назад</button>';
+          panel.innerHTML='<div class="field"><label>Название устройства *</label><input id="quickNodeName" placeholder="Название"></div><div class="field"><label>Тип устройства</label><select id="quickNodeType">'+nodeIconOptions.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('')+'</select></div><button type="button" class="btn-full primary" id="quickNodeSave">Создать и привязать</button><button type="button" class="task-link" id="quickNodeCancel">Назад</button>';
           document.getElementById('quickNodeCancel').onclick=drawNodes;
-          document.getElementById('quickNodeSave').onclick=()=>{const name=document.getElementById('quickNodeName').value.trim();if(!name){showToast('Введите название устройства');return;}const existing=state.nodes.find(n=>normalizeSearch(n.name)===normalizeSearch(name));if(existing){d.nodeId=existing.id;}else{const n={id:'n_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,role:document.getElementById('quickNodeType').value,status:'Подготовка',color:palette[state.nodes.length%palette.length]};state.nodes.push(n);d.nodeId=n.id;saveState();render();}label();panel.hidden=true;showToast('Устройство привязано')};
+          document.getElementById('quickNodeSave').onclick=()=>{const name=document.getElementById('quickNodeName').value.trim();if(!name){showToast('Введите название устройства');return;}const existing=state.nodes.find(n=>normalizeSearch(n.name)===normalizeSearch(name));if(existing){d.nodeId=existing.id;}else{const n={id:'n_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name,icon:document.getElementById('quickNodeType').value,role:nodeIconOptions.find(x=>x[0]===document.getElementById('quickNodeType').value)?.[1]||'Устройство',status:'Подготовка',color:palette[state.nodes.length%palette.length]};state.nodes.push(n);d.nodeId=n.id;saveState();render();}label();panel.hidden=true;showToast('Устройство привязано')};
         };
       }
       document.getElementById('taskNodePicker').onclick=()=>{if(panel.hidden)drawNodes();else panel.hidden=true};
@@ -1786,13 +1809,15 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
   function openNodeModal(nodeId) {
     const node = nodeId ? (state.nodes || []).find(x => x.id === nodeId) : null;
     const val = key => node && node[key] ? esc(node[key]) : '';
+    let selectedIcon=nodeKind(node);
     openModal(`
       <div class="modal-head">
-        <div class="modal-title">${node ? 'Профиль сервера' : 'Новый сервер / узел'}</div>
+        <div class="modal-title">${node ? 'Профиль устройства' : 'Новое устройство'}</div>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       <div class="node-form-section">Основная информация</div>
       <div class="field"><label>Название / Имя хоста *</label><input type="text" id="mNodeName" value="${val('name')}" placeholder="Например: SERVER-01"></div>
+      <div class="field"><label>Иконка устройства</label><div class="node-icon-options" id="mNodeIcons"></div></div>
       <div class="field"><label>Назначение</label><input type="text" id="mNodeRole" value="${val('role')}" placeholder="Например: Терминальный сервер RDP"></div>
       <div class="field"><label>Статус</label>
         <select id="mNodeStatus">
@@ -1824,11 +1849,18 @@ html,body,.modal-sheet,#startup-splash{scrollbar-width:none;-ms-overflow-style:n
       </div>
     `);
 
+    function drawNodeIcons(){
+      const root=document.getElementById('mNodeIcons'),color=safeColor(document.getElementById('mNodeColor').value);
+      root.innerHTML=nodeIconOptions.map(([k,label])=>'<button type="button" data-node-icon="'+k+'" aria-pressed="'+(k===selectedIcon)+'" class="'+(k===selectedIcon?'active':'')+'" style="--node-color:'+color+'">'+taskIcon(k)+'<span>'+label+'</span></button>').join('');
+      root.querySelectorAll('[data-node-icon]').forEach(b=>b.onclick=()=>{selectedIcon=b.dataset.nodeIcon;drawNodeIcons()});
+    }
+    document.getElementById('mNodeColor').oninput=drawNodeIcons;drawNodeIcons();
     document.getElementById('mNodeSave').onclick = () => {
       const name = document.getElementById('mNodeName').value.trim();
       if (!name) { showToast('Введите имя узла'); return; }
       const data = {
         name,
+        icon: selectedIcon,
         color: document.getElementById('mNodeColor').value,
         role: document.getElementById('mNodeRole').value.trim(),
         status: document.getElementById('mNodeStatus').value,
