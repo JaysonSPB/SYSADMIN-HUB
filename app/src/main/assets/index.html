@@ -1392,15 +1392,16 @@
     c.querySelector('#copyFeedbackLink').onclick=()=>copyText('https://github.com/JaysonSPB/SYSADMIN-HUB/issues');
     wireActions(c);
   }
-  function openGlobalSearch(){
+  function openGlobalSearch(initialQuery='',initialKind='all'){
+    if(typeof initialQuery!=='string')initialQuery='';
     openModal('<div class="modal-head"><div class="modal-title">Глобальный поиск</div><button class="icon-btn" data-close-modal>✕</button></div><input class="search-input" id="hubSearch" placeholder="Название, описание, IP, код…"><div class="hub-compact" id="hubSearchFilters"></div><div class="hub-list" id="hubSearchResults"></div>');
     const field=document.getElementById('hubSearch'),out=document.getElementById('hubSearchResults'),filters=document.getElementById('hubSearchFilters');
-    let kind='all';
+    let kind=initialKind;field.value=initialQuery;
     const entries=[...state.nodes.map(n=>({action:'node',icon:'nodes',id:n.id,title:n.name,desc:n.role||'Устройство',search:JSON.stringify(n)})),...state.tasks.map(t=>({action:'task',icon:'tasks',id:t.id,title:t.text,desc:(state.groups.find(g=>g.id===t.groupId)||{}).title||'Задача',search:JSON.stringify(t)+' '+((state.groups.find(g=>g.id===t.groupId)||{}).title||'')+' '+((state.nodes.find(n=>n.id===t.nodeId)||{}).name||'')})),...state.scripts.map(t=>({action:'script',icon:'tools',id:t.id,title:t.title,desc:'Скрипт · '+(t.node||t.tag||''),search:JSON.stringify(t)})),...state.schedules.map(t=>({action:'schedule',icon:'tools',id:t.id,title:t.title,desc:'Регламент · '+(t.node||''),search:JSON.stringify(t)}))];
-    function refresh(){const q=normalizeSearch(field.value).split(' ').filter(Boolean);const found=entries.filter(e=>(kind==='all'||kind===e.action)&&q.every(x=>normalizeSearch(e.search).includes(x)));out.innerHTML='<div class="hub-caption">Найдено: '+found.length+'</div>'+found.slice(0,100).map(e=>e.action==='task'?'<div class="task-result-box">'+taskRow(state.tasks.find(t=>t.id===e.id),true)+'</div>':linkRows([e])).join('')+(found.length?'' :empty('Ничего не найдено'))+(found.length>100?'<div class="hub-caption">Уточните запрос для остальных результатов.</div>':'');wireActions(out);wireTaskRows(out,refresh,openGlobalSearch);}
+    function refresh(){const q=normalizeSearch(field.value).split(' ').filter(Boolean);const found=entries.filter(e=>(kind==='all'||kind===e.action)&&q.every(x=>normalizeSearch(e.search).includes(x)));out.innerHTML='<div class="hub-caption">Найдено: '+found.length+'</div>'+found.slice(0,100).map(e=>e.action==='task'?'<div class="task-result-box">'+taskRow(state.tasks.find(t=>t.id===e.id),true)+'</div>':linkRows([e])).join('')+(found.length?'' :empty('Ничего не найдено'))+(found.length>100?'<div class="hub-caption">Уточните запрос для остальных результатов.</div>':'');wireActions(out);wireTaskRows(out,refresh,()=>openGlobalSearch(field.value,kind));}
     filters.innerHTML=[['all','Все'],['node','Узлы'],['task','Задачи'],['script','Скрипты'],['schedule','Регламенты']].map(x=>'<button class="filter-chip" data-kind="'+x[0]+'">'+x[1]+'</button>').join('');
     filters.querySelectorAll('button').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));refresh();});
-    filters.firstElementChild.classList.add('active');field.oninput=refresh;refresh();field.focus();
+    filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));field.oninput=refresh;refresh();field.focus();
   }
   document.getElementById('globalSearch').onclick=openGlobalSearch;
   document.getElementById('topSettings').onclick=()=>go('settings');
@@ -1477,6 +1478,7 @@
     const btn=document.getElementById('taskDetailBack');if(btn&&back)btn.onclick=back;
   }
   let taskSearchVisible=false;
+  const filteredCollapsed=new Set();
   function renderTasks(container){
     const total=state.tasks.length,done=state.tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
     container.innerHTML='<div class="task-screen-head"><div class="hub-row-main"><h1>Задачи</h1><div class="hub-caption">'+state.groups.length+' проектов · '+(total-done)+' активных задач</div></div><button class="icon-btn" id="taskSearchToggle" aria-label="Поиск задач">'+taskIcon('search')+'</button><button class="icon-btn task-add" id="btnAddTask" aria-label="Добавить задачу">+</button></div>'+
@@ -1492,25 +1494,25 @@
         const all=g.id===null?orphan:state.tasks.filter(t=>t.groupId===g.id),visible=all.filter(matches),complete=all.filter(t=>t.done).length;
         const searching=q.length>0||taskStatusFilter!=='all';
         if(searching&&!visible.length)return '';
-        const opened=!g.collapsed||searching;
+        const opened=searching?!filteredCollapsed.has(g.id):!g.collapsed;
         const p=projectStyle(g);
         return '<section class="task-project" style="--project-color:'+p.color+'"><div class="task-project-head"><button type="button" class="task-project-toggle" data-project="'+esc(g.id||'')+'" aria-expanded="'+opened+'">'+projectGlyph(g)+'<span class="hub-row-main"><span class="task-project-name">'+esc(g.title)+'</span><span class="task-project-line" style="display:block"><span style="width:'+(all.length?100*complete/all.length:0)+'%"></span></span></span><span class="task-project-count">'+complete+'/'+all.length+'</span><span class="task-project-chevron">'+taskIcon(opened?'up':'down')+'</span></button>'+(g.id!==null?'<button class="task-project-more" data-project-edit="'+esc(g.id)+'" aria-label="Настроить проект">'+taskIcon('more')+'</button>':'')+'</div>'+(opened?'<div class="task-project-body">'+(visible.length?visible.map(t=>taskRow(t)).join(''):'<div class="hub-caption" style="padding:8px">Нет задач</div>')+'</div>':'')+'</section>';
       }).join('');
       const out=container.querySelector('#taskProjectList');out.innerHTML=html||empty('Нет подходящих задач');
-      out.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{const g=state.groups.find(x=>x.id===b.dataset.project);if(g){if(q.length||taskStatusFilter!=='all'){taskSearch='';taskStatusFilter='all';g.collapsed=true;saveState();render();}else{g.collapsed=!g.collapsed;saveState();refreshList();}}});
+      out.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{const g=state.groups.find(x=>x.id===b.dataset.project);if(g){if(q.length||taskStatusFilter!=='all'){if(filteredCollapsed.has(g.id))filteredCollapsed.delete(g.id);else filteredCollapsed.add(g.id);refreshList();}else{g.collapsed=!g.collapsed;saveState();refreshList();}}});
       out.querySelectorAll('[data-project-edit]').forEach(b=>b.onclick=()=>openGroupModal(b.dataset.projectEdit));
       wireTaskRows(out,()=>render());
-      container.querySelector('#btnToggleAll').textContent=state.groups.every(g=>!g.collapsed)?'Свернуть все':'Раскрыть все';
+      container.querySelector('#btnToggleAll').textContent=(q.length||taskStatusFilter!=='all'?state.groups.every(g=>!filteredCollapsed.has(g.id)):state.groups.every(g=>!g.collapsed))?'Свернуть все':'Раскрыть все';
     }
     const field=container.querySelector('#taskSearchInput');let composing=false;
     field.addEventListener('compositionstart',()=>{composing=true});
-    field.addEventListener('compositionend',()=>{composing=false;taskSearch=field.value;refreshList()});
-    field.oninput=()=>{if(!composing){taskSearch=field.value;refreshList()}};
+    field.addEventListener('compositionend',()=>{composing=false;taskSearch=field.value;filteredCollapsed.clear();refreshList()});
+    field.oninput=()=>{if(!composing){taskSearch=field.value;filteredCollapsed.clear();refreshList()}};
     container.querySelector('#taskSearchToggle').onclick=()=>{taskSearchVisible=!taskSearchVisible;container.querySelector('#taskSearchWrap').hidden=!taskSearchVisible;if(taskSearchVisible)field.focus();else{taskSearch='';field.value='';refreshList()}};
-    container.querySelector('#btnToggleAll').onclick=()=>{const collapse=state.groups.every(g=>!g.collapsed);taskStatusFilter='all';taskSearch='';state.groups.forEach(g=>g.collapsed=collapse);saveState();render()};
+    container.querySelector('#btnToggleAll').onclick=()=>{const collapse=state.groups.every(g=>!g.collapsed);if(taskSearch||taskStatusFilter!=='all'){const ids=state.groups.map(g=>g.id);const shouldCollapse=ids.every(id=>!filteredCollapsed.has(id));filteredCollapsed.clear();if(shouldCollapse)ids.forEach(id=>filteredCollapsed.add(id));refreshList();}else{state.groups.forEach(g=>g.collapsed=collapse);saveState();render()}};
     container.querySelector('#btnAddTask').onclick=()=>openTaskModal(null);
     container.querySelector('#btnAddGroup').onclick=()=>openGroupModal(null);
-    container.querySelectorAll('[data-tfilter]').forEach(b=>b.onclick=()=>{taskStatusFilter=b.dataset.tfilter;container.querySelectorAll('[data-tfilter]').forEach(x=>x.classList.toggle('active',x===b));refreshList()});
+    container.querySelectorAll('[data-tfilter]').forEach(b=>b.onclick=()=>{taskStatusFilter=b.dataset.tfilter;filteredCollapsed.clear();container.querySelectorAll('[data-tfilter]').forEach(x=>x.classList.toggle('active',x===b));refreshList()});
     refreshList();
   }
 
@@ -1737,6 +1739,7 @@
       root.querySelectorAll('[data-sub-text]').forEach(e=>e.oninput=()=>{subtasks[Number(e.dataset.subText)].text=e.value});
       root.querySelectorAll('[data-sub-remove]').forEach(e=>e.onclick=()=>{subtasks.splice(Number(e.dataset.subRemove),1);drawSubtasks()});
     }
+    if(t){const close=document.querySelector('#modalSheet [data-close-modal]');if(close)close.onclick=()=>openTaskDetails(t.id,back);}
     drawSubtasks();document.getElementById('mAddSubtask').onclick=()=>{subtasks.push({text:'',done:false});drawSubtasks();};
     const toggleBtn = document.getElementById('mToggleNewCat');
     toggleBtn.onclick = () => {
