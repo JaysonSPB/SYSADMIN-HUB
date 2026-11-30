@@ -26,6 +26,14 @@ jobs:
           gradle-version: "8.7"
       - name: Verify public signing key
         run: test -s app/public-debug.keystore
+      - name: Validate bundled JavaScript
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+          for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(match[1]);
+          if (!html.includes('sysadmin_hub_public_v1')) throw Error('Storage key changed');
+          NODE
       - name: Build APK
         run: gradle assembleDebug --no-daemon
       - name: Name APK with app version
@@ -51,3 +59,14 @@ jobs:
         with:
           generate_release_notes: true
           files: app/build/outputs/apk/debug/${{ steps.apk.outputs.name }}
+      - name: Publish 1.1.0 beta after successful main build
+        if: github.ref == 'refs/heads/main' && steps.apk.outputs.version == '1.1.0-beta'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK_NAME: ${{ steps.apk.outputs.name }}
+        run: |
+          if gh release view v1.1.0-beta >/dev/null 2>&1; then
+            echo "Beta release already exists; keeping original APK."
+          else
+            gh release create v1.1.0-beta "app/build/outputs/apk/debug/$APK_NAME" --target "$GITHUB_SHA" --title "SysAdmin Hub 1.1.0 Beta" --notes-file RELEASE-1.1.0-beta.md --prerelease
+          fi
