@@ -12,7 +12,7 @@
 SysAdmin Hub brings everyday sysadmin work into one private workspace on your Android device. Keep tasks, server and hardware profiles, maintenance routines, and scripts organized — without creating an account or relying on a cloud service.
 
 ### What's new in 1.1.2 Beta
-See [release notes](RELEASE-1.1.2-beta.md) for compact project accordions and unified task cards across the app.
+Project-first task creation, customizable project and device icons, compact checklists, optional device links, and a fixed progress ring. See [release notes](RELEASE-1.1.2-beta.md).
 
 ### Features
 - **Tasks & projects** — sections, priorities, progress tracking, and task search.
@@ -72,7 +72,7 @@ Please do not post passwords, public IPs, private hostnames, screenshots with pe
 **SysAdmin Hub** — рабочее пространство системного администратора на Android. Задачи, оборудование, регламенты, резервное копирование и скрипты собраны в одном приложении. Без регистрации, обязательного облака и привязки к конкретной компании.
 
 ### Что нового в 1.1.2 Beta
-Компактные проекты и единый дизайн задач во всех разделах. Подробнее — [описание обновления](RELEASE-1.1.2-beta.md).
+Создание задач с выбора проекта, настройка иконок проектов и устройств, компактные чек-листы, необязательная привязка оборудования и исправленный круг прогресса. Подробнее — [описание обновления](RELEASE-1.1.2-beta.md).
 
 ### Возможности
 - **Задачи и проекты** — разделы, приоритеты, контроль прогресса и поиск по задачам.
