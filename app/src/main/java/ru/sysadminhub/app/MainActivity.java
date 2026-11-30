@@ -151,6 +151,8 @@ public class MainActivity extends Activity {
         try {
             webView = new WebView(this);
             webView.setBackgroundColor(bgDark);
+            webView.setVerticalScrollBarEnabled(false);
+            webView.setHorizontalScrollBarEnabled(false);
 
             WebSettings settings = webView.getSettings();
             settings.setJavaScriptEnabled(true);
@@ -182,8 +184,15 @@ public class MainActivity extends Activity {
                         filePathCallback = callback;
                         Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                         intent.addCategory(Intent.CATEGORY_OPENABLE);
-                        intent.setType("*/*");
-                        startActivityForResult(Intent.createChooser(intent, "Выберите JSON бэкап"), FILE_CHOOSER_REQ);
+                        String[] accepted = params.getAcceptTypes();
+                        boolean image = false;
+                        if (accepted != null) {
+                            for (String type : accepted) {
+                                if (type != null && type.startsWith("image/")) image = true;
+                            }
+                        }
+                        intent.setType(image ? "image/*" : "*/*");
+                        startActivityForResult(Intent.createChooser(intent, image ? "Выберите изображение" : "Выберите JSON бэкап"), FILE_CHOOSER_REQ);
                         return true;
                     } catch (Exception e) {
                         filePathCallback = null;
