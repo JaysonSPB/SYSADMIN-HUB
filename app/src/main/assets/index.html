@@ -1099,6 +1099,13 @@
 :root[data-theme="light"] .mono,:root[data-theme="light"] .task-note{color:var(--text)}
 @media(min-width:740px){.hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.node-tiles.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+
+<style>
+.task-screen-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.task-screen-head h1{margin:0;font-size:23px}.task-screen-head .hub-row-main{min-width:0}.task-screen-head .icon-btn{width:40px;height:40px;font-size:20px}.task-screen-head .task-add{background:var(--accent);color:#10222f;font-size:24px}
+.task-overview{display:flex;align-items:center;gap:13px;background:var(--card);border-radius:16px;padding:12px;margin-bottom:12px}.task-ring{width:60px;height:60px;flex-shrink:0}.task-overview strong{font-size:14px}.task-remaining{text-align:center;min-width:57px}.task-remaining b{display:block;font-size:25px;line-height:1.1;color:var(--accent)}.task-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 15px}.task-filters button{min-width:0;white-space:normal;padding:10px 2px;font-size:11.5px;font-weight:650;border-radius:9px;background:var(--card);color:var(--muted)}.task-filters button.active{background:var(--accent-bg);color:var(--accent)}.task-projects-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;gap:8px}.task-projects-head button{font-size:12px;color:var(--accent);padding:7px 0}
+.task-project{background:var(--card);border-radius:13px;margin-bottom:8px;overflow:hidden}.task-project-head{display:flex;align-items:center;gap:8px;padding:8px 10px}.task-project-toggle{display:flex;align-items:center;text-align:left;flex:1;min-width:0;gap:9px;padding:4px 0;min-height:40px}.task-project-icon{width:34px;height:34px;border-radius:10px;background:var(--card-inner);display:grid;place-items:center;color:var(--project-color);flex-shrink:0}.task-project-icon svg,.task-small-icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.task-project-name{font-weight:650;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}.task-project-line{height:3px;margin-top:6px;border-radius:5px;background:var(--border);overflow:hidden}.task-project-line span{display:block;height:100%;background:var(--project-color)}.task-project-count{font-size:11px;color:var(--project-color);white-space:nowrap;font-weight:700}.task-project-chevron{color:var(--muted);display:flex;align-items:center}.task-project-more,.task-more{width:32px;height:38px;flex-shrink:0;color:var(--muted);display:grid;place-items:center}.task-project-body{padding:0 10px 3px}.task-row{display:flex;align-items:flex-start;gap:5px;padding:8px 0;border-top:1px solid var(--border);min-width:0}.task-row:first-child{border-top:0}.task-project-body .task-row:first-child{border-top:1px solid var(--border)}.task-check{height:40px;width:34px;flex-shrink:0;display:grid;place-items:start center;padding-top:3px}.task-check-mark{width:19px;height:19px;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-items:center;color:var(--bg)}.task-check[aria-pressed=true] .task-check-mark{background:var(--green);border-color:var(--green)}.task-check-mark svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4}.task-row-content{flex:1;min-width:0;text-align:left;padding:2px 0 3px;line-height:1.38}.task-row-title{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere}.task-row.done .task-row-title{color:var(--muted);text-decoration:line-through}.task-row-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--muted);margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}.task-row-meta{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;margin-top:4px;font-size:10.5px;color:var(--muted)}.task-row-meta span{display:inline-flex;align-items:center;gap:3px}.task-row-meta svg{width:12px;height:12px}.task-priority-important{color:var(--amber)}.task-priority-urgent{color:var(--red)}.task-context{font-size:10.5px;color:var(--project-color,var(--muted));margin-bottom:3px;display:block}.task-result-box{background:var(--card);padding:0 9px;border-radius:12px}.task-detail-title{font-size:21px;margin:9px 0 12px;line-height:1.3;overflow-wrap:anywhere}.task-detail-group{display:flex;align-items:center;gap:8px;color:var(--project-color);font-size:12px;font-weight:650}.task-detail-group .task-project-icon{width:30px;height:30px}.task-detail-card{padding:13px;background:var(--card);border-radius:13px;margin:12px 0}.task-detail-card h3{font-size:13px;margin:0 0 8px;color:var(--muted)}.task-detail-card .hub-detail-note{font-size:14px;line-height:1.5}.task-detail-info{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.task-detail-info:first-child{border:0}.task-detail-info svg{color:var(--accent)}.task-detail-info strong{display:block;font-size:13px}.task-detail-info .hub-caption{white-space:pre-wrap}.task-detail-sub{display:flex;gap:9px;align-items:center;margin-top:9px;overflow-wrap:anywhere}.task-detail-sub input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0}.task-detail-sub.done span{text-decoration:line-through;color:var(--muted)}.task-edit-form .field{margin-bottom:12px}.task-edit-form .field input,.task-edit-form .field textarea,.task-edit-form .field select{border:0;background:var(--card);border-radius:10px}.task-edit-form .modal-actions{margin-top:16px}.task-edit-form .field textarea{min-height:70px}.task-edit-form .hub-setting{padding:8px 0}.task-edit-form .hub-setting input[type=checkbox]{width:18px;height:18px}.task-detail-modal{padding-bottom:6px}.task-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+:root[data-density="normal"] .task-row{padding:13px 0}:root[data-density="normal"] .task-project-head{padding:13px}:root[data-density="normal"] .task-row-title{font-size:15px}:root[data-density="normal"] .task-row-preview{font-size:13px}
+</style>
 </head>
 <body>
 
@@ -1116,7 +1123,7 @@
       <g fill="#00B9FF"><circle cx="65" cy="38" r="2"/><circle cx="70" cy="38" r="2"/><circle cx="65" cy="51" r="2"/><circle cx="70" cy="51" r="2"/><circle cx="65" cy="64" r="2"/><circle cx="70" cy="64" r="2"/></g>
     </svg>
     <div class="splash-title">SYSADMIN-<span>HUB</span></div>
-    <div class="splash-version">Версия 1.1.0 beta</div>
+    <div class="splash-version">Версия 1.1.1 beta</div>
   </div>
   <div class="splash-bottom">
     <div class="splash-sections">
@@ -1341,7 +1348,7 @@
     container.querySelectorAll('[data-hub-action]').forEach(b=>b.onclick=()=>{
       const id=b.dataset.hubId,a=b.dataset.hubAction;
       if(a==='node')openNodeDetails(id);
-      else if(a==='task')openTaskModal(id);
+      else if(a==='task')openTaskDetails(id);
       else if(a==='script')openScriptDetails(id);
       else if(a==='schedule')openScheduleModal(id);
       else if(a==='tab')go(id);
@@ -1378,22 +1385,23 @@
   function renderSettings(c){
     const select=(k,opts)=>'<select data-pref="'+k+'">'+opts.map(x=>'<option value="'+x[0]+'" '+(prefs[k]===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
     const row=(label,control)=>'<div class="hub-setting"><span>'+label+'</span>'+control+'</div>';
-    c.innerHTML='<h1 class="hub-title">Настройки</h1><div class="hub-caption">SysAdmin Hub · 1.1.0 Beta</div><div class="hub-section">Оформление</div><div class="card">'+row('Тема',select('theme',[['dark','Тёмная'],['light','Светлая'],['system','Системная']]))+row('Акцент','<input type="color" data-pref="accent" value="'+safeColor(prefs.accent)+'">')+row('Плотность',select('density',[['compact','Компактная'],['normal','Стандартная']]))+row('Анимации','<input type="checkbox" data-pref="motion" '+(prefs.motion?'checked':'')+'>')+'</div><div class="hub-section">Персонализация</div><div class="card">'+row('Устройства',select('layout',[['grid','Плитка 2×2'],['list','Список']]))+[['nodes','Устройства'],['tasks','Задачи'],['schedules','Регламенты'],['scripts','Скрипты'],['favorites','Избранные устройства'],['progress','Прогресс проектов']].map(x=>row(x[1],'<input type="checkbox" data-block="'+x[0]+'" '+(prefs.blocks.includes(x[0])?'checked':'')+'>')).join('')+'</div><div class="hub-section">Данные</div><div class="hub-list">'+linkRows([{action:'backup',title:'Резервное копирование и восстановление',icon:'nodes'},{action:'ai',title:'Импорт от ИИ',icon:'tools'},{action:'summary',title:'Скопировать сводку',icon:'tasks'}])+'</div><div class="hub-section">О приложении</div><div class="card"><strong>SysAdmin Hub 1.1.0 Beta</strong><p class="hub-caption">Локальное хранение. Мониторинг, биометрия и VPN-управление пока не реализованы.</p><button class="btn-pill" id="copyReleaseLink">Скопировать ссылку на обновления</button><button class="btn-pill" id="copyFeedbackLink">Скопировать ссылку обратной связи</button></div>';
+    c.innerHTML='<h1 class="hub-title">Настройки</h1><div class="hub-caption">SysAdmin Hub · 1.1.1 Beta</div><div class="hub-section">Оформление</div><div class="card">'+row('Тема',select('theme',[['dark','Тёмная'],['light','Светлая'],['system','Системная']]))+row('Акцент','<input type="color" data-pref="accent" value="'+safeColor(prefs.accent)+'">')+row('Плотность',select('density',[['compact','Компактная'],['normal','Стандартная']]))+row('Анимации','<input type="checkbox" data-pref="motion" '+(prefs.motion?'checked':'')+'>')+'</div><div class="hub-section">Персонализация</div><div class="card">'+row('Устройства',select('layout',[['grid','Плитка 2×2'],['list','Список']]))+[['nodes','Устройства'],['tasks','Задачи'],['schedules','Регламенты'],['scripts','Скрипты'],['favorites','Избранные устройства'],['progress','Прогресс проектов']].map(x=>row(x[1],'<input type="checkbox" data-block="'+x[0]+'" '+(prefs.blocks.includes(x[0])?'checked':'')+'>')).join('')+'</div><div class="hub-section">Данные</div><div class="hub-list">'+linkRows([{action:'backup',title:'Резервное копирование и восстановление',icon:'nodes'},{action:'ai',title:'Импорт от ИИ',icon:'tools'},{action:'summary',title:'Скопировать сводку',icon:'tasks'}])+'</div><div class="hub-section">О приложении</div><div class="card"><strong>SysAdmin Hub 1.1.1 Beta</strong><p class="hub-caption">Локальное хранение. Мониторинг, биометрия и VPN-управление пока не реализованы.</p><button class="btn-pill" id="copyReleaseLink">Скопировать ссылку на обновления</button><button class="btn-pill" id="copyFeedbackLink">Скопировать ссылку обратной связи</button></div>';
     c.querySelectorAll('[data-pref]').forEach(el=>el.onchange=()=>{prefs[el.dataset.pref]=el.type==='checkbox'?el.checked:el.value;savePrefs();});
     c.querySelectorAll('[data-block]').forEach(el=>el.onchange=()=>{prefs.blocks=el.checked?[...new Set([...prefs.blocks,el.dataset.block])]:prefs.blocks.filter(x=>x!==el.dataset.block);savePrefs();});
     c.querySelector('#copyReleaseLink').onclick=()=>copyText('https://github.com/JaysonSPB/SYSADMIN-HUB/releases');
     c.querySelector('#copyFeedbackLink').onclick=()=>copyText('https://github.com/JaysonSPB/SYSADMIN-HUB/issues');
     wireActions(c);
   }
-  function openGlobalSearch(){
+  function openGlobalSearch(initialQuery='',initialKind='all'){
+    if(typeof initialQuery!=='string')initialQuery='';
     openModal('<div class="modal-head"><div class="modal-title">Глобальный поиск</div><button class="icon-btn" data-close-modal>✕</button></div><input class="search-input" id="hubSearch" placeholder="Название, описание, IP, код…"><div class="hub-compact" id="hubSearchFilters"></div><div class="hub-list" id="hubSearchResults"></div>');
     const field=document.getElementById('hubSearch'),out=document.getElementById('hubSearchResults'),filters=document.getElementById('hubSearchFilters');
-    let kind='all';
-    const entries=[...state.nodes.map(n=>({action:'node',icon:'nodes',id:n.id,title:n.name,desc:n.role||'Устройство',search:JSON.stringify(n)})),...state.tasks.map(t=>({action:'task',icon:'tasks',id:t.id,title:t.text,desc:(state.groups.find(g=>g.id===t.groupId)||{}).title||'Задача',search:JSON.stringify(t)+' '+((state.groups.find(g=>g.id===t.groupId)||{}).title||'')})),...state.scripts.map(t=>({action:'script',icon:'tools',id:t.id,title:t.title,desc:'Скрипт · '+(t.node||t.tag||''),search:JSON.stringify(t)})),...state.schedules.map(t=>({action:'schedule',icon:'tools',id:t.id,title:t.title,desc:'Регламент · '+(t.node||''),search:JSON.stringify(t)}))];
-    function refresh(){const q=normalizeSearch(field.value).split(' ').filter(Boolean);const found=entries.filter(e=>(kind==='all'||kind===e.action)&&q.every(x=>normalizeSearch(e.search).includes(x)));out.innerHTML='<div class="hub-caption">Найдено: '+found.length+'</div>'+linkRows(found.slice(0,100))+(found.length?'' :empty('Ничего не найдено'))+(found.length>100?'<div class="hub-caption">Уточните запрос для остальных результатов.</div>':'');wireActions(out);}
+    let kind=initialKind;field.value=initialQuery;
+    const entries=[...state.nodes.map(n=>({action:'node',icon:'nodes',id:n.id,title:n.name,desc:n.role||'Устройство',search:JSON.stringify(n)})),...state.tasks.map(t=>({action:'task',icon:'tasks',id:t.id,title:t.text,desc:(state.groups.find(g=>g.id===t.groupId)||{}).title||'Задача',search:JSON.stringify(t)+' '+((state.groups.find(g=>g.id===t.groupId)||{}).title||'')+' '+((state.nodes.find(n=>n.id===t.nodeId)||{}).name||'')})),...state.scripts.map(t=>({action:'script',icon:'tools',id:t.id,title:t.title,desc:'Скрипт · '+(t.node||t.tag||''),search:JSON.stringify(t)})),...state.schedules.map(t=>({action:'schedule',icon:'tools',id:t.id,title:t.title,desc:'Регламент · '+(t.node||''),search:JSON.stringify(t)}))];
+    function refresh(){const q=normalizeSearch(field.value).split(' ').filter(Boolean);const found=entries.filter(e=>(kind==='all'||kind===e.action)&&q.every(x=>normalizeSearch(e.search).includes(x)));out.innerHTML='<div class="hub-caption">Найдено: '+found.length+'</div>'+found.slice(0,100).map(e=>e.action==='task'?'<div class="task-result-box">'+taskRow(state.tasks.find(t=>t.id===e.id),true)+'</div>':linkRows([e])).join('')+(found.length?'' :empty('Ничего не найдено'))+(found.length>100?'<div class="hub-caption">Уточните запрос для остальных результатов.</div>':'');wireActions(out);wireTaskRows(out,refresh,()=>openGlobalSearch(field.value,kind));}
     filters.innerHTML=[['all','Все'],['node','Узлы'],['task','Задачи'],['script','Скрипты'],['schedule','Регламенты']].map(x=>'<button class="filter-chip" data-kind="'+x[0]+'">'+x[1]+'</button>').join('');
     filters.querySelectorAll('button').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));refresh();});
-    filters.firstElementChild.classList.add('active');field.oninput=refresh;refresh();field.focus();
+    filters.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));field.oninput=refresh;refresh();field.focus();
   }
   document.getElementById('globalSearch').onclick=openGlobalSearch;
   document.getElementById('topSettings').onclick=()=>go('settings');
@@ -1406,157 +1414,107 @@
     return `<span class="badge badge-muted">${esc(p)}</span>`;
   }
 
-  function renderTasks(container) {
-    const total = state.tasks.length;
-    const doneCount = state.tasks.filter(t => t.done).length;
-    const pct = total ? Math.round((doneCount / total) * 100) : 0;
-    const q = normalizeSearch(taskSearch);
-    const qTokens = q ? q.split(' ').filter(Boolean) : [];
 
-    let html = `
-      <div class="section-head">
-        <div class="section-title">Задачи и проекты</div>
-        <div class="head-btns">
-          <button type="button" class="btn-pill btn-ai" data-ai-import>От ИИ</button>
-          <button type="button" class="btn-pill" id="btnAddGroup">+ Раздел</button>
-          <button type="button" class="btn-pill btn-primary" id="btnAddTask">+ Задача</button>
-        </div>
-      </div>
-      <div class="search-wrap">
-        <input type="text" class="search-input" id="taskSearchInput" value="${esc(taskSearch)}" placeholder="Поиск по задачам, разделам и заметкам...">
-      </div>
-      <div class="filter-bar">
-        <button type="button" class="filter-chip ${taskStatusFilter === 'all' ? 'active' : ''}" data-tfilter="all">Все (${total})</button>
-        <button type="button" class="filter-chip ${taskStatusFilter === 'active' ? 'active' : ''}" data-tfilter="active">В работе (${total - doneCount})</button>
-        <button type="button" class="filter-chip ${taskStatusFilter === 'important' ? 'active' : ''}" data-tfilter="important">Важные</button>
-        <button type="button" class="filter-chip ${taskStatusFilter === 'done' ? 'active' : ''}" data-tfilter="done">Готово (${doneCount})</button>
-      </div>
-      <div class="progress-card">
-        <div class="progress-row">
-          <span>Общий прогресс</span>
-          <strong>${doneCount} / ${total} (${pct}%)</strong>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-      </div>
-    `;
-
-    let renderedGroups = 0;
-    state.groups.forEach(g => {
-      const allGroupTasks = state.tasks.filter(t => t.groupId === g.id);
-      const visibleTasks = allGroupTasks.filter(t => {
-        if (taskStatusFilter === 'active' && t.done) return false;
-        if (taskStatusFilter === 'done' && !t.done) return false;
-        if (taskStatusFilter === 'important' && (t.done || !['Важно','Срочно'].includes(t.priority))) return false;
-        if (qTokens.length) {
-          const haystack = normalizeSearch([t.text, t.note, t.priority, g.title, t.due, (state.nodes.find(n=>n.id===t.nodeId)||{}).name, JSON.stringify(t.subtasks||[])].filter(Boolean).join(' '));
-          if (!qTokens.every(token => haystack.includes(token))) return false;
-        }
-        return true;
-      });
-
-      if ((q || taskStatusFilter !== 'all') && visibleTasks.length === 0) return;
-      renderedGroups++;
-
-      const gDone = allGroupTasks.filter(t => t.done).length;
-      const gPct = allGroupTasks.length ? Math.round((gDone / allGroupTasks.length) * 100) : 0;
-
-      html += `
-        <div class="group-card">
-          <div class="group-top">
-            <div class="group-title">${esc(g.title)}</div>
-            <div class="group-meta">
-              <span class="badge ${gDone === allGroupTasks.length && allGroupTasks.length > 0 ? 'badge-green' : ''}">${gDone}/${allGroupTasks.length}</span>
-              <button type="button" class="icon-btn" data-edit-group="${g.id}" title="Настроить раздел">${editIconSvg()}</button>
-            </div>
-          </div>
-          <div class="group-sub">
-            <div class="group-bar"><div class="group-bar-fill" style="width:${gPct}%"></div></div>
-            <button type="button" class="toggle-link" data-toggle-group="${g.id}">${g.collapsed && !q ? 'Развернуть ▾' : 'Свернуть ▴'}</button>
-          </div>
-      `;
-
-      if (!g.collapsed || q) {
-        if (visibleTasks.length === 0) {
-          html += `<div style="text-align:center;color:var(--muted);font-size:13px;padding:10px 0;">Нет задач — нажми «+ Задача»</div>`;
-        } else {
-          visibleTasks.forEach(t => {
-            const pBadge = priorityBadge(t.priority);
-            html += `
-              <div class="task-item ${t.done ? 'done' : ''}">
-                <button type="button" class="check-btn" data-toggle-task="${t.id}">
-                  ${t.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-                </button>
-                <div class="task-body" data-open-task="${esc(t.id)}" role="button" tabindex="0">
-                  <div class="task-text">${esc(t.text)}</div>
-                  ${pBadge ? `<div class="task-tags">${pBadge}</div>` : ''}
-                  ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
-                  ${t.nodeId && state.nodes.some(n=>n.id===t.nodeId)?`<div class="hub-caption" style="color:${nodeColor(state.nodes.find(n=>n.id===t.nodeId))}">${esc(state.nodes.find(n=>n.id===t.nodeId).name)}</div>`:""}
-                  ${t.due?`<div class="hub-caption">Срок: ${esc(t.due)}</div>`:""}
-                  ${Array.isArray(t.subtasks)&&t.subtasks.length?`<div class="hub-caption">Подзадачи: ${t.subtasks.filter(x=>x.done).length}/${t.subtasks.length}</div>`:""}
-                </div>
-                <button type="button" class="icon-btn" data-edit-task="${t.id}" title="Изменить задачу">${editIconSvg()}</button>
-              </div>
-            `;
-          });
-        }
-      }
-      html += `</div>`;
-    });
-
-    if (renderedGroups === 0) {
-      html += `<div class="card" style="text-align:center;color:var(--muted);padding:24px 14px;">Ничего не найдено. Нажми «+ Задача», чтобы добавить новую.</div>`;
-    }
-
-    container.innerHTML = html;
-
-    const searchEl = document.getElementById('taskSearchInput');
-    let composing = false;
-    const refreshSearch = () => {
-      taskSearch = searchEl.value;
-      const pos = searchEl.selectionStart;
-      render();
-      const nextEl = document.getElementById('taskSearchInput');
-      if (nextEl) {
-        nextEl.focus();
-        try { nextEl.setSelectionRange(pos, pos); } catch (e) {}
-      }
-    };
-    searchEl.addEventListener('compositionstart', () => { composing = true; });
-    searchEl.addEventListener('compositionend', () => {
-      composing = false;
-      refreshSearch();
-    });
-    searchEl.addEventListener('input', () => {
-      if (!composing) refreshSearch();
-    });
-
-    container.querySelectorAll('[data-tfilter]').forEach(btn => {
-      btn.onclick = () => { taskStatusFilter = btn.dataset.tfilter; render(); };
-    });
-
-    document.getElementById('btnAddGroup').onclick = () => openGroupModal(null);
-    document.getElementById('btnAddTask').onclick = () => openTaskModal(null);
-    container.querySelectorAll('[data-toggle-group]').forEach(btn => {
-      btn.onclick = () => {
-        const g = state.groups.find(x => x.id === btn.dataset.toggleGroup);
-        if (g) { g.collapsed = !g.collapsed; saveState(); render(); }
-      };
-    });
-    container.querySelectorAll('[data-edit-group]').forEach(btn => {
-      btn.onclick = () => openGroupModal(btn.dataset.editGroup);
-    });
-    container.querySelectorAll('[data-toggle-task]').forEach(btn => {
-      btn.onclick = () => {
-        const t = state.tasks.find(x => x.id === btn.dataset.toggleTask);
-        if (t) { t.done = !t.done; saveState(); render(); }
-      };
-    });
-    container.querySelectorAll('[data-open-task]').forEach(el=>{el.onclick=()=>openTaskModal(el.dataset.openTask);el.onkeydown=e=>{if(e.key==='Enter')el.click();};});
-    container.querySelectorAll('[data-edit-task]').forEach(btn => {
-      btn.onclick = () => openTaskModal(btn.dataset.editTask);
-    });
+  const taskIcons={
+    server:'<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1m5-11h4m-4 11h4"/>',
+    backup:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+    disk:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14h18m-13 3h1m4 0h1"/>',
+    power:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',
+    folder:'<path d="M3 7V5h7l2 3h9v12H3z"/>',
+    flag:'<path d="M5 21V4m0 1c4-4 8 4 14 0v10c-6 4-10-4-14 0"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
+    checks:'<path d="m3 6 2 2 4-4m3 3h9M3 14l2 2 4-4m3 3h9M12 21h9"/>',
+    more:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    check:'<path d="m5 12 4 4 10-10"/>',
+    down:'<path d="m6 9 6 6 6-6"/>',
+    up:'<path d="m6 15 6-6 6 6"/>',
+    search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+    note:'<path d="M4 5h16M4 10h16M4 15h12M4 20h8"/>'
+  };
+  function taskIcon(k){return '<svg class="task-small-icon" viewBox="0 0 24 24" aria-hidden="true">'+(taskIcons[k]||taskIcons.folder)+'</svg>';}
+  function projectStyle(g){
+    const label=normalizeSearch(g?.title);
+    const kind=/бэкап|резерв|backup|raid/.test(label)?'backup':/ssd|накопител|диск/.test(label)?'disk':/питан|ибп|ups/.test(label)?'power':/сервер|переезд|server/.test(label)?'server':'folder';
+    const fallback={server:palette[0],backup:palette[1],disk:palette[2],power:palette[3],folder:palette[4]};
+    return {kind,color:g?.color?safeColor(g.color):fallback[kind]};
   }
-
+  function projectGlyph(g){return '<span class="task-project-icon">'+taskIcon(projectStyle(g).kind)+'</span>';}
+  function taskPriority(t){
+    if(t.done||!t.priority||t.priority==='Обычная')return '';
+    return '<span class="'+(t.priority==='Срочно'?'task-priority-urgent':t.priority==='Важно'?'task-priority-important':'')+'">'+taskIcon('flag')+esc(t.priority)+'</span>';
+  }
+  function taskMatches(t,q){
+    const group=state.groups.find(g=>g.id===t.groupId),node=state.nodes.find(n=>n.id===t.nodeId);
+    return q.every(w=>normalizeSearch([t.text,t.note,t.priority,t.due,group?.title,node?.name,JSON.stringify(t.subtasks||[])].filter(Boolean).join(' ')).includes(w));
+  }
+  function taskRow(t,context=false){
+    const g=state.groups.find(x=>x.id===t.groupId),node=state.nodes.find(n=>n.id===t.nodeId);
+    const subs=Array.isArray(t.subtasks)?t.subtasks:[];
+    return '<div class="task-row '+(t.done?'done':'')+'" style="--project-color:'+projectStyle(g).color+'">'+
+      '<button type="button" class="task-check" aria-label="'+(t.done?'Отметить невыполненной':'Выполнить задачу')+'" aria-pressed="'+Boolean(t.done)+'" data-task-check="'+esc(t.id)+'"><span class="task-check-mark">'+(t.done?taskIcon('check'):'')+'</span></button>'+
+      '<button type="button" class="task-row-content" data-task-open="'+esc(t.id)+'">'+(context?'<span class="task-context">'+esc(g?.title||'Без проекта')+'</span>':'')+'<span class="task-row-title">'+esc(t.text)+'</span>'+(t.note?'<span class="task-row-preview">'+esc(t.note)+'</span>':'')+
+      '<span class="task-row-meta">'+taskPriority(t)+(node?'<span style="color:'+nodeColor(node)+'">'+taskIcon('server')+esc(node.name)+'</span>':'')+(t.due?'<span>'+taskIcon('calendar')+esc(t.due)+'</span>':'')+(subs.length?'<span>'+taskIcon('checks')+subs.filter(x=>x.done).length+'/'+subs.length+'</span>':'')+'</span></button>'+
+      '<button type="button" class="task-more" data-task-menu="'+esc(t.id)+'" aria-label="Действия задачи">'+taskIcon('more')+'</button></div>';
+  }
+  function wireTaskRows(root,refresh,back){
+    root.querySelectorAll('[data-task-check]').forEach(b=>b.onclick=()=>{const t=state.tasks.find(x=>x.id===b.dataset.taskCheck);if(t){t.done=!t.done;saveState();refresh();}});
+    root.querySelectorAll('[data-task-open]').forEach(b=>b.onclick=()=>openTaskDetails(b.dataset.taskOpen,back));
+    root.querySelectorAll('[data-task-menu]').forEach(b=>b.onclick=()=>openTaskMenu(b.dataset.taskMenu,back));
+  }
+  function openTaskMenu(id,back){
+    const t=state.tasks.find(x=>x.id===id);if(!t)return;
+    openModal('<div class="modal-head"><div class="modal-title">Действия задачи</div><button class="icon-btn" data-close-modal>✕</button></div><div class="task-detail-card">'+esc(t.text)+'</div><div class="hub-list"><button class="hub-row" id="taskMenuView">Открыть задачу</button><button class="hub-row" id="taskMenuEdit">Редактировать</button><button class="hub-row" id="taskMenuDone">'+(t.done?'Вернуть в работу':'Отметить выполненной')+'</button></div>');
+    document.getElementById('taskMenuView').onclick=()=>openTaskDetails(id,back);
+    document.getElementById('taskMenuEdit').onclick=()=>openTaskModal(id,back);
+    document.getElementById('taskMenuDone').onclick=()=>{t.done=!t.done;saveState();render();if(back)back();else closeModal();};
+  }
+  function openTaskDetails(id,back){
+    const t=state.tasks.find(x=>x.id===id);if(!t)return;
+    const g=state.groups.find(x=>x.id===t.groupId),node=state.nodes.find(x=>x.id===t.nodeId),subs=Array.isArray(t.subtasks)?t.subtasks:[];
+    openModal('<div class="task-detail-modal"><div class="modal-head"><div class="modal-title">Задача</div><button class="icon-btn" data-close-modal>✕</button></div><div class="task-detail-group" style="--project-color:'+projectStyle(g).color+'">'+projectGlyph(g)+esc(g?.title||'Без проекта')+'</div><h2 class="task-detail-title">'+esc(t.text)+'</h2><div class="task-row-meta">'+taskPriority(t)+'<span>'+ (t.done?'Выполнено':'В работе')+'</span></div><div class="task-detail-card"><h3>Описание / заметки</h3><div class="hub-detail-note">'+esc(t.note||'Описание пока не добавлено')+'</div></div><div class="task-detail-card"><div class="task-detail-info">'+taskIcon('calendar')+'<div><strong>Срок выполнения</strong><div class="hub-caption">'+esc(t.due||'Не установлен')+'</div></div></div><div class="task-detail-info">'+taskIcon('server')+'<div><strong>Оборудование</strong><div class="hub-caption"'+(node?' style="color:'+nodeColor(node)+'"':'')+'>'+esc(node?.name||'Не назначено')+'</div></div></div></div><div class="task-detail-card"><h3>Подзадачи · '+subs.filter(x=>x.done).length+'/'+subs.length+'</h3>'+(subs.length?subs.map((x,i)=>'<label class="task-detail-sub '+(x.done?'done':'')+'"><input type="checkbox" data-detail-sub="'+i+'" '+(x.done?'checked':'')+'><span>'+esc(x.text)+'</span></label>').join(''):'<span class="hub-caption">Нет подзадач</span>')+'</div><div class="task-modal-actions"><button class="btn-full" id="taskDetailDone">'+(t.done?'Вернуть в работу':'Выполнено')+'</button><button class="btn-full primary" id="taskDetailEdit">Редактировать</button></div>'+(back?'<button class="btn-full" id="taskDetailBack" style="margin-top:8px">Назад</button>':'')+'</div>');
+    document.getElementById('taskDetailDone').onclick=()=>{t.done=!t.done;saveState();render();openTaskDetails(id,back)};
+    document.getElementById('taskDetailEdit').onclick=()=>openTaskModal(id,back);
+    document.querySelectorAll('#modalSheet [data-detail-sub]').forEach(b=>b.onchange=()=>{subs[Number(b.dataset.detailSub)].done=b.checked;saveState();render();openTaskDetails(id,back)});
+    const btn=document.getElementById('taskDetailBack');if(btn&&back)btn.onclick=back;
+  }
+  let taskSearchVisible=false;
+  const filteredCollapsed=new Set();
+  function renderTasks(container){
+    const total=state.tasks.length,done=state.tasks.filter(t=>t.done).length,pct=total?Math.round(done/total*100):0;
+    container.innerHTML='<div class="task-screen-head"><div class="hub-row-main"><h1>Задачи</h1><div class="hub-caption">'+state.groups.length+' проектов · '+(total-done)+' активных задач</div></div><button class="icon-btn" id="taskSearchToggle" aria-label="Поиск задач">'+taskIcon('search')+'</button><button class="icon-btn task-add" id="btnAddTask" aria-label="Добавить задачу">+</button></div>'+
+      '<div id="taskSearchWrap" '+(!taskSearchVisible&&!taskSearch?'hidden':'')+' style="margin-bottom:10px"><input type="search" class="search-input" id="taskSearchInput" placeholder="Поиск по задачам и заметкам…" value="'+esc(taskSearch)+'"></div>'+
+      '<div class="task-overview"><svg class="task-ring" viewBox="0 0 70 70" aria-label="Выполнено '+pct+' процентов"><circle cx="35" cy="35" r="28" fill="none" stroke="var(--border)" stroke-width="5"/><circle cx="35" cy="35" r="28" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(175.93*pct/100)+' 175.93" transform="rotate(-90 35 35)"/><text x="35" y="40" font-size="16" font-weight="700" text-anchor="middle" fill="var(--text)">'+pct+'%</text></svg><div class="hub-row-main"><strong>Общий прогресс</strong><span class="hub-caption">'+done+' из '+total+' выполнено</span></div><div class="task-remaining"><b>'+(total-done)+'</b><span class="hub-caption">Осталось</span></div></div>'+
+      '<div class="task-filters">'+[['all','Все'],['active','Активные'],['important','Важные'],['done','Готово']].map(x=>'<button type="button" data-tfilter="'+x[0]+'" class="'+(taskStatusFilter===x[0]?'active':'')+'">'+x[1]+'</button>').join('')+'</div>'+
+      '<div class="task-projects-head"><strong>Проекты</strong><button type="button" id="btnToggleAll">'+(state.groups.every(g=>!g.collapsed)?'Свернуть все':'Раскрыть все')+'</button><button type="button" id="btnAddGroup">+ Проект</button></div><div id="taskProjectList"></div>';
+    function refreshList(){
+      const q=normalizeSearch(taskSearch).split(' ').filter(Boolean);
+      const matches=t=>(taskStatusFilter==='all'||(taskStatusFilter==='active'&&!t.done)||(taskStatusFilter==='done'&&t.done)||(taskStatusFilter==='important'&&!t.done&&['Важно','Срочно'].includes(t.priority)))&&taskMatches(t,q);
+      const allGroups=[...state.groups];const orphan=state.tasks.filter(t=>!state.groups.some(g=>g.id===t.groupId));if(orphan.length)allGroups.push({id:null,title:'Без проекта',collapsed:false});
+      const html=allGroups.map(g=>{
+        const all=g.id===null?orphan:state.tasks.filter(t=>t.groupId===g.id),visible=all.filter(matches),complete=all.filter(t=>t.done).length;
+        const searching=q.length>0||taskStatusFilter!=='all';
+        if(searching&&!visible.length)return '';
+        const opened=searching?!filteredCollapsed.has(g.id):!g.collapsed;
+        const p=projectStyle(g);
+        return '<section class="task-project" style="--project-color:'+p.color+'"><div class="task-project-head"><button type="button" class="task-project-toggle" data-project="'+esc(g.id||'')+'" aria-expanded="'+opened+'">'+projectGlyph(g)+'<span class="hub-row-main"><span class="task-project-name">'+esc(g.title)+'</span><span class="task-project-line" style="display:block"><span style="width:'+(all.length?100*complete/all.length:0)+'%"></span></span></span><span class="task-project-count">'+complete+'/'+all.length+'</span><span class="task-project-chevron">'+taskIcon(opened?'up':'down')+'</span></button>'+(g.id!==null?'<button class="task-project-more" data-project-edit="'+esc(g.id)+'" aria-label="Настроить проект">'+taskIcon('more')+'</button>':'')+'</div>'+(opened?'<div class="task-project-body">'+(visible.length?visible.map(t=>taskRow(t)).join(''):'<div class="hub-caption" style="padding:8px">Нет задач</div>')+'</div>':'')+'</section>';
+      }).join('');
+      const out=container.querySelector('#taskProjectList');out.innerHTML=html||empty('Нет подходящих задач');
+      out.querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>{const g=state.groups.find(x=>x.id===b.dataset.project);if(g){if(q.length||taskStatusFilter!=='all'){if(filteredCollapsed.has(g.id))filteredCollapsed.delete(g.id);else filteredCollapsed.add(g.id);refreshList();}else{g.collapsed=!g.collapsed;saveState();refreshList();}}});
+      out.querySelectorAll('[data-project-edit]').forEach(b=>b.onclick=()=>openGroupModal(b.dataset.projectEdit));
+      wireTaskRows(out,()=>render());
+      container.querySelector('#btnToggleAll').textContent=(q.length||taskStatusFilter!=='all'?state.groups.every(g=>!filteredCollapsed.has(g.id)):state.groups.every(g=>!g.collapsed))?'Свернуть все':'Раскрыть все';
+    }
+    const field=container.querySelector('#taskSearchInput');let composing=false;
+    field.addEventListener('compositionstart',()=>{composing=true});
+    field.addEventListener('compositionend',()=>{composing=false;taskSearch=field.value;filteredCollapsed.clear();refreshList()});
+    field.oninput=()=>{if(!composing){taskSearch=field.value;filteredCollapsed.clear();refreshList()}};
+    container.querySelector('#taskSearchToggle').onclick=()=>{taskSearchVisible=!taskSearchVisible;container.querySelector('#taskSearchWrap').hidden=!taskSearchVisible;if(taskSearchVisible)field.focus();else{taskSearch='';field.value='';refreshList()}};
+    container.querySelector('#btnToggleAll').onclick=()=>{const collapse=state.groups.every(g=>!g.collapsed);if(taskSearch||taskStatusFilter!=='all'){const ids=state.groups.map(g=>g.id);const shouldCollapse=ids.every(id=>!filteredCollapsed.has(id));filteredCollapsed.clear();if(shouldCollapse)ids.forEach(id=>filteredCollapsed.add(id));refreshList();}else{state.groups.forEach(g=>g.collapsed=collapse);saveState();render()}};
+    container.querySelector('#btnAddTask').onclick=()=>openTaskModal(null);
+    container.querySelector('#btnAddGroup').onclick=()=>openGroupModal(null);
+    container.querySelectorAll('[data-tfilter]').forEach(b=>b.onclick=()=>{taskStatusFilter=b.dataset.tfilter;filteredCollapsed.clear();container.querySelectorAll('[data-tfilter]').forEach(x=>x.classList.toggle('active',x===b));refreshList()});
+    refreshList();
+  }
 
   function renderNodes(container){
     container.innerHTML='<div class="section-head"><div><div class="section-title">Инфраструктура</div><div class="hub-caption">'+state.nodes.length+' устройств · статусы вручную</div></div><button class="btn-pill btn-primary" id="btnAddNode">+ Добавить</button></div><div class="hub-grid node-tiles '+(prefs.layout==='list'?'list':'')+'">'+state.nodes.map(nodeTile).join('')+'</div>'+(state.nodes.length?'':empty('Добавьте первый сервер, NAS или сетевое устройство.'));
@@ -1577,6 +1535,7 @@
       ['Службы / Диски / Пути', node.storage], ['Заметка', node.note]
     ];
     const schedules = state.schedules.filter(x => x.node === node.name);
+    const linkedTasks=state.tasks.filter(t=>t.nodeId===node.id);
     openModal(`
       <div class="modal-head">
         <div><div class="modal-title">${esc(node.name)}</div><div class="node-detail-role">${esc(node.role || 'Назначение не указано')}</div></div>
@@ -1588,8 +1547,10 @@
         ${!rows.some(x => x[1]) ? '<div class="node-no-specs">Характеристики ещё не добавлены. Нажми «Изменить», чтобы заполнить профиль.</div>' : ''}
       </div>
       ${schedules.length ? `<div class="node-detail-section">Регламенты на этом узле</div><div class="node-detail-list">${schedules.map(x => `<div class="node-detail-row"><div><div class="node-detail-value">${esc(x.title)}</div><div class="node-detail-label">${esc(x.when)}</div></div><span class="badge badge-green">${esc(x.status || 'Активно')}</span></div>`).join('')}</div>` : ''}
+      ${linkedTasks.length?`<div class="node-detail-section">Связанные задачи</div><div class="task-result-box">${linkedTasks.map(t=>taskRow(t,true)).join("")}</div>`:""}
       <div class="modal-actions"><button type="button" class="btn-full primary" id="nodeDetailsEdit">Изменить характеристики</button></div>
     `);
+    wireTaskRows(document.getElementById('modalSheet'),()=>openNodeDetails(node.id),()=>openNodeDetails(node.id));
     document.getElementById('nodeFavorite').onclick=()=>{node.favorite=!node.favorite;saveState();openNodeDetails(node.id);};
     document.getElementById('nodeDetailsEdit').onclick = () => openNodeModal(node.id);
     document.querySelectorAll('.modal-sheet [data-copy-text]').forEach(btn => {
@@ -1720,23 +1681,23 @@
     }
   }
 
-  function openTaskModal(taskId) {
+  function openTaskModal(taskId,back) {
     const t = taskId ? state.tasks.find(x => x.id === taskId) : null;
     const defaultGroup = t ? t.groupId : (state.groups[0] ? state.groups[0].id : '');
     let isNewCategory = state.groups.length === 0;
 
-    openModal(`
+    openModal(`<div class="task-edit-form">
       <div class="modal-head">
         <div class="modal-title">${t ? 'Изменить задачу' : 'Новая задача'}</div>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
       <div class="field">
-        <label>Текст задачи *</label>
+        <label>Название / текст задачи *</label>
         <textarea id="mTaskText" placeholder="Напиши любую задачу своими словами...">${t ? esc(t.text) : ''}</textarea>
       </div>
       <div class="field">
         <div class="field-row">
-          <label>Раздел</label>
+          <label>Проект</label>
           <button type="button" class="link-accent" id="mToggleNewCat">${isNewCategory ? 'Выбрать из списка' : '+ Создать свой раздел'}</button>
         </div>
         <div id="mCatSelectWrap" style="display:${isNewCategory ? 'none' : 'block'};">
@@ -1767,7 +1728,7 @@
       <div class="modal-actions">
         <button type="button" class="btn-full primary" id="mTaskSave">Сохранить</button>
         ${t ? `<button type="button" class="btn-full danger" id="mTaskDel">Удалить задачу</button>` : ''}
-      </div>
+      </div></div>
     `);
 
     let subtasks=Array.isArray(t?.subtasks)?t.subtasks.map(x=>({...x})):[];
@@ -1778,6 +1739,7 @@
       root.querySelectorAll('[data-sub-text]').forEach(e=>e.oninput=()=>{subtasks[Number(e.dataset.subText)].text=e.value});
       root.querySelectorAll('[data-sub-remove]').forEach(e=>e.onclick=()=>{subtasks.splice(Number(e.dataset.subRemove),1);drawSubtasks()});
     }
+    if(t){const close=document.querySelector('#modalSheet [data-close-modal]');if(close)close.onclick=()=>openTaskDetails(t.id,back);}
     drawSubtasks();document.getElementById('mAddSubtask').onclick=()=>{subtasks.push({text:'',done:false});drawSubtasks();};
     const toggleBtn = document.getElementById('mToggleNewCat');
     toggleBtn.onclick = () => {
@@ -1816,6 +1778,7 @@
       saveState();
       closeModal();
       render();
+      if(t)openTaskDetails(t.id,back);
       showToast('Задача сохранена');
     };
 
@@ -1832,6 +1795,7 @@
         saveState();
         closeModal();
         render();
+        if(back)back();
         showToast('Задача удалена');
       };
     }
