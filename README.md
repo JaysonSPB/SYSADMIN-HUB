@@ -11,8 +11,8 @@
 
 SysAdmin Hub brings everyday sysadmin work into one private workspace on your Android device. Keep tasks, server and hardware profiles, maintenance routines, and scripts organized — without creating an account or relying on a cloud service.
 
-### What's new in 1.1.0 Beta
-See [release notes](RELEASE-1.1.0-beta.md) for the redesigned dashboard, device grid, global search and settings.
+### What's new in 1.1.1 Beta
+See [release notes](RELEASE-1.1.1-beta.md) for compact project accordions and unified task cards across the app.
 
 ### Features
 - **Tasks & projects** — sections, priorities, progress tracking, and task search.
@@ -26,7 +26,7 @@ See [release notes](RELEASE-1.1.0-beta.md) for the redesigned dashboard, device 
 ### Download
 Get the latest install file from [Releases](../../releases). Test builds are available under **Actions → latest successful build → Artifacts**.
 
-APK files use this naming format: `SysAdmin-Hub-v1.1.0-beta.apk`.
+APK files use this naming format: `SysAdmin-Hub-v1.1.1-beta.apk`.
 
 ### Getting started
 1. Install the APK (Android 7.0 / API 24 or newer).
@@ -71,8 +71,8 @@ Please do not post passwords, public IPs, private hostnames, screenshots with pe
 
 **SysAdmin Hub** — рабочее пространство системного администратора на Android. Задачи, оборудование, регламенты, резервное копирование и скрипты собраны в одном приложении. Без регистрации, обязательного облака и привязки к конкретной компании.
 
-### Что нового в 1.1.0 Beta
-Новый обзор, плитки оборудования, глобальный поиск и настройки. Подробнее — [описание обновления](RELEASE-1.1.0-beta.md).
+### Что нового в 1.1.1 Beta
+Компактные проекты и единый дизайн задач во всех разделах. Подробнее — [описание обновления](RELEASE-1.1.1-beta.md).
 
 ### Возможности
 - **Задачи и проекты** — разделы, приоритеты, контроль прогресса и поиск по задачам.
@@ -86,7 +86,7 @@ Please do not post passwords, public IPs, private hostnames, screenshots with pe
 ### Скачать
 Откройте раздел [Releases](../../releases) и скачайте последнюю версию APK. Тестовые сборки находятся в **Actions → последняя успешная сборка → Artifacts**.
 
-Файл установки называется по единому формату: `SysAdmin-Hub-v1.1.0-beta.apk`.
+Файл установки называется по единому формату: `SysAdmin-Hub-v1.1.1-beta.apk`.
 
 ### Начало работы
 1. Установите APK (Android 7.0 / API 24 или новее).
