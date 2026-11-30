@@ -1078,6 +1078,27 @@
   }
 </style>
 
+
+<style>
+:root{--bg:#101923;--card:#19242e;--card-inner:#14202a;--border:#2a3946;--accent:#91c9e7;--accent-bg:rgba(145,201,231,.13);--text:#edf3f7;--muted:#a1b0bc;--pad:12px}
+:root[data-theme="light"]{--bg:#f1f4f7;--card:#fff;--card-inner:#e8eef3;--border:#d6dfe7;--text:#182632;--muted:#536575;--green:#177245;--amber:#9a650a;--red:#b62929}
+:root[data-density="normal"]{--pad:17px}
+[hidden]{display:none!important}
+.topbar,.bottom-nav,.modal-sheet{background:var(--bg);border-color:var(--border)}
+.topbar{padding:11px 14px}.brand-logo{background:var(--card);border:0;color:var(--accent)}
+.top-actions .icon-btn{border:0;background:transparent;color:var(--text);width:40px;height:40px;font-size:24px}
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:max(8px,env(safe-area-inset-bottom));gap:2px}.nav-btn{font-size:10px;min-height:48px}
+.container{padding:16px 13px 96px}.section-title{font-size:22px;font-weight:750}.section-head{margin-bottom:14px}
+.card,.group-card,.progress-card,.task-item{border:0;box-shadow:none}.group-card{padding:var(--pad)}.task-item{padding:9px 0;background:transparent;border-top:1px solid var(--border);border-radius:0;margin:0}.task-note{background:transparent;border:0;padding:0;color:var(--muted);white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.task-body{cursor:pointer}.task-tags{margin:3px 0}.task-text{font-size:14px}.group-top{margin-bottom:10px}
+.head-btns [data-ai-import]{display:none}.btn-pill{border:0;background:var(--card-inner)}.btn-primary,.btn-full.primary{background:var(--accent);color:#10222f}.icon-btn{border:0;background:var(--card-inner)}
+.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hub-tile{aspect-ratio:1;min-width:0;background:var(--card);border-radius:18px;padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;text-align:left;overflow:hidden;color:var(--text)}
+.hub-tile-top{display:flex;justify-content:space-between;align-items:center;gap:5px}.hub-glyph{width:40px;height:40px;display:grid;place-items:center;background:var(--card-inner);border-radius:12px;color:var(--node-color,var(--accent))}.hub-glyph svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hub-number{font-size:30px;line-height:1.05;font-weight:800;color:var(--accent);margin-bottom:5px}.hub-label{font-weight:700;overflow-wrap:anywhere}.hub-caption{color:var(--muted);font-size:12px;overflow-wrap:anywhere}.hub-section{font-size:15px;font-weight:700;margin:20px 0 9px}.hub-list{display:grid;gap:8px}.hub-row{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);padding:var(--pad);border-radius:13px;width:100%;min-width:0;color:var(--text)}.hub-row-main{flex:1;min-width:0;overflow-wrap:anywhere}.hub-row-main strong{display:block}.hub-arrow{color:var(--muted);font-size:20px}.node-tiles.list{grid-template-columns:1fr}.node-tiles.list .hub-tile{aspect-ratio:auto;min-height:92px;gap:12px}.node-tile{border-top:3px solid var(--node-color,var(--accent))}.hub-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}.hub-node-name{font-size:15px;font-weight:750;overflow-wrap:anywhere}.hub-node-role{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hub-status{font-size:11px;color:var(--muted)}
+.hub-group{background:var(--card);border-left:3px solid var(--node-color,var(--accent));border-radius:14px;padding:var(--pad);margin-bottom:11px}.hub-group summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}.hub-group summary::-webkit-details-marker{display:none}.hub-group .hub-row{background:transparent;border-top:1px solid var(--border);border-radius:0;padding:12px 0}.hub-group .hub-row:first-of-type{margin-top:12px}.hub-fav{font-size:23px;color:var(--muted);padding:8px}.hub-fav.on{color:#e3b25f}.hub-setting{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}.hub-setting select,.hub-setting input:not([type=checkbox]){max-width:50%;background:var(--card-inner);padding:8px;border:1px solid var(--border);border-radius:9px;color:var(--text)}.hub-setting input[type=checkbox]{accent-color:var(--accent);width:21px;height:21px}.hub-empty{padding:20px;text-align:center;color:var(--muted);background:var(--card);border-radius:14px}.hub-code{font-family:monospace;background:var(--card-inner);border-radius:12px;padding:10px;overflow:auto;max-height:65vh}.hub-code-line{display:flex;gap:12px;white-space:pre}.hub-code-line span:first-child{color:var(--muted);min-width:26px;text-align:right;user-select:none}.hub-code-line .comment{color:#78a88b}.hub-code-line .keyword{color:var(--accent)}.hub-code-line .normal{color:var(--text)}.hub-compact{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hub-compact button{padding:10px 13px}.hub-date{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.hub-date input{background:var(--card-inner);border:1px solid var(--border);border-radius:8px;padding:7px}.hub-calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.hub-calendar button{padding:9px 0;border-radius:9px;background:var(--card-inner)}.hub-calendar button.active{background:var(--accent);color:#10222f}.hub-calendar small{display:block;color:var(--muted)}.hub-calendar button.active small{color:#10222f}.hub-title{margin:0 0 5px;font-size:22px}.hub-detail-note{white-space:pre-wrap;overflow-wrap:anywhere}.hub-back{margin:0 0 12px;color:var(--accent);padding:8px 0}.hub-accent{color:var(--node-color,var(--accent))}.hub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.hub-tabs button{background:var(--card);padding:10px;border-radius:10px;color:var(--muted)}.hub-tabs button.active{background:var(--accent-bg);color:var(--accent)}
+:root[data-motion="off"] *, :root[data-motion="off"] *::before,:root[data-motion="off"] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+:root[data-theme="light"] .mono,:root[data-theme="light"] .task-note{color:var(--text)}
+@media(min-width:740px){.hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.node-tiles.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -1095,7 +1116,7 @@
       <g fill="#00B9FF"><circle cx="65" cy="38" r="2"/><circle cx="70" cy="38" r="2"/><circle cx="65" cy="51" r="2"/><circle cx="70" cy="51" r="2"/><circle cx="65" cy="64" r="2"/><circle cx="70" cy="64" r="2"/></g>
     </svg>
     <div class="splash-title">SYSADMIN-<span>HUB</span></div>
-    <div class="splash-version">Версия 1.0.0 beta</div>
+    <div class="splash-version">Версия 1.1.0 beta</div>
   </div>
   <div class="splash-bottom">
     <div class="splash-sections">
@@ -1117,18 +1138,19 @@
       <div class="brand-status"><span class="dot-green"></span><span id="saveModeText">Автосохранение</span></div>
     </div>
   </div>
-  <nav class="desktop-nav">
-    <button type="button" class="nav-btn active" data-tab="tasks">Задачи</button>
-    <button type="button" class="nav-btn" data-tab="nodes">Серверы</button>
-    <button type="button" class="nav-btn" data-tab="schedules">Регламенты</button>
-    <button type="button" class="nav-btn" data-tab="scripts">Скрипты</button>
-  </nav>
+  <nav class="desktop-nav"><button type="button" class="nav-btn active" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Главная</span></button>
+<button type="button" class="nav-btn" data-tab="nodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1m5-11h4m-4 11h4"/></svg><span>Узлы</span></button>
+<button type="button" class="nav-btn" data-tab="tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4m3 3h9M3 14l2 2 4-4m3 3h9M12 21h9"/></svg><span>Задачи</span></button>
+<button type="button" class="nav-btn" data-tab="tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6m8-12 5 6-5 6M14 4l-4 16"/></svg><span>Инструменты</span></button>
+<button type="button" class="nav-btn" data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l1 3 3 1 3 1v4l-3 1-1 3-1 4h-4l-1-3-3-1-3-1v-4l3-1 1-3z"/></svg><span>Настройки</span></button></nav>
   <div class="top-actions">
-    <button type="button" class="btn-pill" id="btnExportMd">
+    <button type="button" class="icon-btn" id="globalSearch" aria-label="Поиск"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button>
+    <button type="button" class="icon-btn" id="topSettings" aria-label="Настройки">⚙</button>
+    <button type="button" hidden class="btn-pill" id="btnExportMd">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       <span>Сводка</span>
     </button>
-    <button type="button" class="btn-pill" id="btnOpenBackup">
+    <button type="button" hidden class="btn-pill" id="btnOpenBackup">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span>Бэкап</span>
     </button>
@@ -1139,24 +1161,11 @@
 
 <main class="container" id="appMain"></main>
 
-<nav class="bottom-nav">
-  <button type="button" class="nav-btn active" data-tab="tasks">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-    <span>Задачи</span>
-  </button>
-  <button type="button" class="nav-btn" data-tab="nodes">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-    <span>Серверы</span>
-  </button>
-  <button type="button" class="nav-btn" data-tab="schedules">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    <span>Регламенты</span>
-  </button>
-  <button type="button" class="nav-btn" data-tab="scripts">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-    <span>Скрипты</span>
-  </button>
-</nav>
+<nav class="bottom-nav"><button type="button" class="nav-btn active" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Главная</span></button>
+<button type="button" class="nav-btn" data-tab="nodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1m5-11h4m-4 11h4"/></svg><span>Узлы</span></button>
+<button type="button" class="nav-btn" data-tab="tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4m3 3h9M3 14l2 2 4-4m3 3h9M12 21h9"/></svg><span>Задачи</span></button>
+<button type="button" class="nav-btn" data-tab="tools"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6m8-12 5 6-5 6M14 4l-4 16"/></svg><span>Инструменты</span></button>
+<button type="button" class="nav-btn" data-tab="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l1 3 3 1 3 1v4l-3 1-1 3-1 4h-4l-1-3-3-1-3-1v-4l3-1 1-3z"/></svg><span>Настройки</span></button></nav>
 
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal-sheet" id="modalSheet"></div>
@@ -1191,8 +1200,9 @@
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
 
-  let state = loadState();
-  let currentTab = 'tasks';
+  function normalizeWorkspace(d){for(const k of ['groups','tasks','nodes','schedules','scripts'])if(!Array.isArray(d[k]))d[k]=[];return d;}
+  let state = normalizeWorkspace(loadState());
+  let currentTab = 'home';
   let taskSearch = '';
   let taskStatusFilter = 'all';
   let nodeFilter = 'Все';
@@ -1273,7 +1283,7 @@
 
   function syncNavActive() {
     document.querySelectorAll('.nav-btn').forEach(b => {
-      if (b.dataset.tab === currentTab) b.classList.add('active');
+      if (b.dataset.tab === currentTab || (b.dataset.tab === 'tools' && ['scripts','schedules'].includes(currentTab))) b.classList.add('active');
       else b.classList.remove('active');
     });
   }
@@ -1281,10 +1291,14 @@
   function render() {
     syncNavActive();
     const main = document.getElementById('appMain');
-    if (currentTab === 'tasks') renderTasks(main);
+    if (currentTab === 'home') renderHome(main);
+    else if (currentTab === 'settings') renderSettings(main);
+    else if (currentTab === 'tools') renderTools(main);
+    else if (currentTab === 'tasks') renderTasks(main);
     else if (currentTab === 'nodes') renderNodes(main);
     else if (currentTab === 'schedules') renderSchedules(main);
     else if (currentTab === 'scripts') renderScripts(main);
+    syncNavActive();
     main.querySelectorAll('[data-ai-import]').forEach(btn => {
       btn.onclick = () => openAiImportModal(null);
     });
@@ -1298,6 +1312,92 @@
       .replace(/\s+/g, ' ')
       .trim();
   }
+
+
+  const prefKey = STORAGE_KEY + '_preferences';
+  const palette = ['#91c9e7','#baa1ed','#62caa1','#e3b25f','#e98781','#9aa9bd'];
+  const defaults = {theme:'dark',accent:'#91c9e7',density:'compact',motion:true,layout:'grid',blocks:['nodes','tasks','schedules','scripts','favorites','progress']};
+  let prefs = {...defaults};
+  try { prefs = {...defaults,...JSON.parse(localStorage.getItem(prefKey)||'{}')}; } catch(e){}
+  function applyPrefs(){
+    const root=document.documentElement;
+    const light=prefs.theme==='light'||(prefs.theme==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches);
+    root.dataset.theme=light?'light':'dark';
+    root.dataset.density=prefs.density;
+    root.dataset.motion=prefs.motion?'on':'off';
+    const a=/^#[0-9a-f]{6}$/i.test(prefs.accent)?prefs.accent:defaults.accent;
+    root.style.setProperty('--accent',light&&a===defaults.accent?'#286c92':a);
+  }
+  function savePrefs(){try{localStorage.setItem(prefKey,JSON.stringify(prefs));}catch(e){}applyPrefs();}
+  function go(tab){currentTab=tab;render();window.scrollTo(0,0);}
+  function safeColor(c){return /^#[0-9a-f]{6}$/i.test(c||'')?c:palette[0];}
+  function nodeColor(n){const i=state.nodes.indexOf(n);return n?safeColor(n.color||palette[Math.max(0,i)%palette.length]):palette[5];}
+  function colorForName(name){return nodeColor(state.nodes.find(n=>n.name===name));}
+  const glyphs={"home":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>","nodes":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"18\" height=\"7\" rx=\"2\"/><path d=\"M7 6.5h1m-1 11h1m5-11h4m-4 11h4\"/>","tasks":"<path d=\"m3 6 2 2 4-4m3 3h9M3 14l2 2 4-4m3 3h9M12 21h9\"/>","tools":"<path d=\"m8 6-5 6 5 6m8-12 5 6-5 6M14 4l-4 16\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M10 3h4l1 3 3 1 3 1v4l-3 1-1 3-1 4h-4l-1-3-3-1-3-1v-4l3-1 1-3z\"/>"};
+  function glyph(kind){return '<span class="hub-glyph"><svg viewBox="0 0 24 24" aria-hidden="true">'+(glyphs[kind]||glyphs.nodes)+'</svg></span>';}
+  function empty(t){return '<div class="hub-empty">'+esc(t)+'</div>';}
+  function linkRows(rows){return rows.map(r=>'<button class="hub-row" type="button" data-hub-action="'+esc(r.action)+'" data-hub-id="'+esc(r.id||'')+'">'+glyph(r.icon)+'<span class="hub-row-main"><strong>'+esc(r.title)+'</strong><span class="hub-caption">'+esc(r.desc||'')+'</span></span><span class="hub-arrow">›</span></button>').join('');}
+  function wireActions(container){
+    container.querySelectorAll('[data-hub-action]').forEach(b=>b.onclick=()=>{
+      const id=b.dataset.hubId,a=b.dataset.hubAction;
+      if(a==='node')openNodeDetails(id);
+      else if(a==='task')openTaskModal(id);
+      else if(a==='script')openScriptDetails(id);
+      else if(a==='schedule')openScheduleModal(id);
+      else if(a==='tab')go(id);
+      else if(a==='backup')document.getElementById('btnOpenBackup').click();
+      else if(a==='summary')document.getElementById('btnExportMd').click();
+      else if(a==='ai')openAiImportModal(null);
+      else if(a==='add')openAddMenu();
+    });
+  }
+  function openAddMenu(){
+    openModal('<div class="modal-head"><div class="modal-title">Добавить запись</div><button class="icon-btn" data-close-modal>✕</button></div>'+linkRows([['task','Задача','tasks'],['node','Устройство','nodes'],['script','Скрипт','tools'],['schedule','Регламент','tools']].map(x=>({action:x[0],title:x[1],icon:x[2]}))));
+    const actions={task:()=>openTaskModal(null),node:()=>openNodeModal(null),script:()=>openScriptModal(null),schedule:()=>openScheduleModal(null)};
+    document.querySelectorAll('#modalSheet [data-hub-action]').forEach(b=>b.onclick=actions[b.dataset.hubAction]);
+  }
+  function renderHome(c){
+    const total=state.tasks.length, done=state.tasks.filter(t=>t.done).length;
+    const tiles=[['nodes','Устройства',state.nodes.length,'Инфраструктура'],['tasks','Задачи',total-done,done+' выполнено'],['schedules','Регламенты',state.schedules.length,'Плановое обслуживание'],['scripts','Скрипты',state.scripts.length,'Библиотека команд']];
+    const fav=state.nodes.filter(n=>n.favorite);
+    c.innerHTML='<div class="section-head"><div><div class="section-title">Обзор</div><div class="hub-caption">Локальное рабочее пространство</div></div><button class="btn-pill btn-primary" data-hub-action="add">+ Добавить</button></div><div class="hub-grid">'+tiles.filter(x=>prefs.blocks.includes(x[0])).map(x=>'<button class="hub-tile" data-hub-action="tab" data-hub-id="'+x[0]+'"><div class="hub-tile-top">'+glyph(x[0]==='scripts'||x[0]==='schedules'?'tools':x[0])+'<span class="hub-arrow">↗</span></div><div><div class="hub-number">'+x[2]+'</div><div class="hub-label">'+x[1]+'</div><div class="hub-caption">'+x[3]+'</div></div></button>').join('')+'</div>'+
+    (prefs.blocks.includes('favorites')?'<div class="hub-section">Избранные устройства</div><div class="hub-grid">'+fav.map(nodeTile).join('')+'</div>'+(fav.length?'':empty('Закрепите устройства в их карточках.')):'')+
+    (prefs.blocks.includes('progress')?'<div class="hub-section">Прогресс проектов</div><div class="progress-card"><div class="progress-row"><span>Выполнено задач</span><strong>'+done+' / '+total+'</strong></div><div class="progress-bar"><div class="progress-fill" style="width:'+(total?100*done/total:0)+'%"></div></div></div>':'')+
+    '<div class="hub-section">Быстрые действия</div><div class="hub-list">'+linkRows([{action:'ai',title:'Импорт от ИИ',icon:'tools'},{action:'backup',title:'Резервная копия',icon:'nodes'},{action:'summary',title:'Скопировать сводку',icon:'tasks'}])+'</div>';
+    wireActions(c);
+  }
+  function nodeTile(n){
+    const status=n.status||'Подготовка',st=status==='В работе'?'var(--green)':status==='Не работает'?'var(--red)':'var(--amber)';
+    return '<button class="hub-tile node-tile" style="--node-color:'+nodeColor(n)+'" data-hub-action="node" data-hub-id="'+esc(n.id)+'"><div class="hub-tile-top">'+glyph('nodes')+'<span class="hub-dot" style="background:'+st+'"></span></div><div><div class="hub-node-name">'+esc(n.name)+'</div><div class="hub-node-role">'+esc(n.role||n.os||'Устройство')+'</div></div><div class="hub-tile-top"><span class="hub-status">'+esc(status)+'</span><span class="hub-accent">↗</span></div></button>';
+  }
+  function renderTools(c){
+    c.innerHTML='<div class="section-title">Инструменты</div><div class="hub-section">Библиотека и обслуживание</div><div class="hub-grid">'+[['scripts','Скрипты',state.scripts.length],['schedules','Регламенты',state.schedules.length]].map(x=>'<button class="hub-tile" data-hub-action="tab" data-hub-id="'+x[0]+'"><div class="hub-tile-top">'+glyph('tools')+'<span class="hub-arrow">↗</span></div><div><div class="hub-number">'+x[2]+'</div><div class="hub-label">'+x[1]+'</div></div></button>').join('')+'</div>';
+    wireActions(c);
+  }
+  function toolTabs(active){return '<div class="hub-tabs"><button data-hub-action="tab" data-hub-id="scripts" class="'+(active==='scripts'?'active':'')+'">Скрипты</button><button data-hub-action="tab" data-hub-id="schedules" class="'+(active==='schedules'?'active':'')+'">Регламенты</button></div>';}
+  function renderSettings(c){
+    const select=(k,opts)=>'<select data-pref="'+k+'">'+opts.map(x=>'<option value="'+x[0]+'" '+(prefs[k]===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select>';
+    const row=(label,control)=>'<div class="hub-setting"><span>'+label+'</span>'+control+'</div>';
+    c.innerHTML='<h1 class="hub-title">Настройки</h1><div class="hub-caption">SysAdmin Hub · 1.1.0 Beta</div><div class="hub-section">Оформление</div><div class="card">'+row('Тема',select('theme',[['dark','Тёмная'],['light','Светлая'],['system','Системная']]))+row('Акцент','<input type="color" data-pref="accent" value="'+safeColor(prefs.accent)+'">')+row('Плотность',select('density',[['compact','Компактная'],['normal','Стандартная']]))+row('Анимации','<input type="checkbox" data-pref="motion" '+(prefs.motion?'checked':'')+'>')+'</div><div class="hub-section">Персонализация</div><div class="card">'+row('Устройства',select('layout',[['grid','Плитка 2×2'],['list','Список']]))+[['nodes','Устройства'],['tasks','Задачи'],['schedules','Регламенты'],['scripts','Скрипты'],['favorites','Избранные устройства'],['progress','Прогресс проектов']].map(x=>row(x[1],'<input type="checkbox" data-block="'+x[0]+'" '+(prefs.blocks.includes(x[0])?'checked':'')+'>')).join('')+'</div><div class="hub-section">Данные</div><div class="hub-list">'+linkRows([{action:'backup',title:'Резервное копирование и восстановление',icon:'nodes'},{action:'ai',title:'Импорт от ИИ',icon:'tools'},{action:'summary',title:'Скопировать сводку',icon:'tasks'}])+'</div><div class="hub-section">О приложении</div><div class="card"><strong>SysAdmin Hub 1.1.0 Beta</strong><p class="hub-caption">Локальное хранение. Мониторинг, биометрия и VPN-управление пока не реализованы.</p><button class="btn-pill" id="copyReleaseLink">Скопировать ссылку на обновления</button><button class="btn-pill" id="copyFeedbackLink">Скопировать ссылку обратной связи</button></div>';
+    c.querySelectorAll('[data-pref]').forEach(el=>el.onchange=()=>{prefs[el.dataset.pref]=el.type==='checkbox'?el.checked:el.value;savePrefs();});
+    c.querySelectorAll('[data-block]').forEach(el=>el.onchange=()=>{prefs.blocks=el.checked?[...new Set([...prefs.blocks,el.dataset.block])]:prefs.blocks.filter(x=>x!==el.dataset.block);savePrefs();});
+    c.querySelector('#copyReleaseLink').onclick=()=>copyText('https://github.com/JaysonSPB/SYSADMIN-HUB/releases');
+    c.querySelector('#copyFeedbackLink').onclick=()=>copyText('https://github.com/JaysonSPB/SYSADMIN-HUB/issues');
+    wireActions(c);
+  }
+  function openGlobalSearch(){
+    openModal('<div class="modal-head"><div class="modal-title">Глобальный поиск</div><button class="icon-btn" data-close-modal>✕</button></div><input class="search-input" id="hubSearch" placeholder="Название, описание, IP, код…"><div class="hub-compact" id="hubSearchFilters"></div><div class="hub-list" id="hubSearchResults"></div>');
+    const field=document.getElementById('hubSearch'),out=document.getElementById('hubSearchResults'),filters=document.getElementById('hubSearchFilters');
+    let kind='all';
+    const entries=[...state.nodes.map(n=>({action:'node',icon:'nodes',id:n.id,title:n.name,desc:n.role||'Устройство',search:JSON.stringify(n)})),...state.tasks.map(t=>({action:'task',icon:'tasks',id:t.id,title:t.text,desc:(state.groups.find(g=>g.id===t.groupId)||{}).title||'Задача',search:JSON.stringify(t)+' '+((state.groups.find(g=>g.id===t.groupId)||{}).title||'')})),...state.scripts.map(t=>({action:'script',icon:'tools',id:t.id,title:t.title,desc:'Скрипт · '+(t.node||t.tag||''),search:JSON.stringify(t)})),...state.schedules.map(t=>({action:'schedule',icon:'tools',id:t.id,title:t.title,desc:'Регламент · '+(t.node||''),search:JSON.stringify(t)}))];
+    function refresh(){const q=normalizeSearch(field.value).split(' ').filter(Boolean);const found=entries.filter(e=>(kind==='all'||kind===e.action)&&q.every(x=>normalizeSearch(e.search).includes(x)));out.innerHTML='<div class="hub-caption">Найдено: '+found.length+'</div>'+linkRows(found.slice(0,100))+(found.length?'' :empty('Ничего не найдено'))+(found.length>100?'<div class="hub-caption">Уточните запрос для остальных результатов.</div>':'');wireActions(out);}
+    filters.innerHTML=[['all','Все'],['node','Узлы'],['task','Задачи'],['script','Скрипты'],['schedule','Регламенты']].map(x=>'<button class="filter-chip" data-kind="'+x[0]+'">'+x[1]+'</button>').join('');
+    filters.querySelectorAll('button').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));refresh();});
+    filters.firstElementChild.classList.add('active');field.oninput=refresh;refresh();field.focus();
+  }
+  document.getElementById('globalSearch').onclick=openGlobalSearch;
+  document.getElementById('topSettings').onclick=()=>go('settings');
+  applyPrefs();
 
   function priorityBadge(p) {
     if (!p || p === 'Обычная') return '';
@@ -1328,6 +1428,7 @@
       <div class="filter-bar">
         <button type="button" class="filter-chip ${taskStatusFilter === 'all' ? 'active' : ''}" data-tfilter="all">Все (${total})</button>
         <button type="button" class="filter-chip ${taskStatusFilter === 'active' ? 'active' : ''}" data-tfilter="active">В работе (${total - doneCount})</button>
+        <button type="button" class="filter-chip ${taskStatusFilter === 'important' ? 'active' : ''}" data-tfilter="important">Важные</button>
         <button type="button" class="filter-chip ${taskStatusFilter === 'done' ? 'active' : ''}" data-tfilter="done">Готово (${doneCount})</button>
       </div>
       <div class="progress-card">
@@ -1345,6 +1446,7 @@
       const visibleTasks = allGroupTasks.filter(t => {
         if (taskStatusFilter === 'active' && t.done) return false;
         if (taskStatusFilter === 'done' && !t.done) return false;
+        if (taskStatusFilter === 'important' && (t.done || !['Важно','Срочно'].includes(t.priority))) return false;
         if (qTokens.length) {
           const haystack = normalizeSearch([t.text, t.note, t.priority, g.title].filter(Boolean).join(' '));
           if (!qTokens.every(token => haystack.includes(token))) return false;
@@ -1384,7 +1486,7 @@
                 <button type="button" class="check-btn" data-toggle-task="${t.id}">
                   ${t.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
                 </button>
-                <div class="task-body">
+                <div class="task-body" data-open-task="${esc(t.id)}" role="button" tabindex="0">
                   <div class="task-text">${esc(t.text)}</div>
                   ${pBadge ? `<div class="task-tags">${pBadge}</div>` : ''}
                   ${t.note ? `<div class="task-note">${esc(t.note)}</div>` : ''}
@@ -1446,94 +1548,16 @@
         if (t) { t.done = !t.done; saveState(); render(); }
       };
     });
+    container.querySelectorAll('[data-open-task]').forEach(el=>{el.onclick=()=>openTaskModal(el.dataset.openTask);el.onkeydown=e=>{if(e.key==='Enter')el.click();};});
     container.querySelectorAll('[data-edit-task]').forEach(btn => {
       btn.onclick = () => openTaskModal(btn.dataset.editTask);
     });
   }
 
-  function renderNodes(container) {
-    let html = `
-      <div class="section-head">
-        <div>
-          <div class="section-title">Серверы и оборудование</div>
-          <div class="node-section-caption">Оборудование, характеристики и службы</div>
-        </div>
-        <div class="head-btns">
-          <button type="button" class="btn-pill btn-ai" data-ai-import>От ИИ</button>
-          <button type="button" class="btn-pill btn-primary" id="btnAddNode">+ Добавить</button>
-        </div>
-      </div>
-      <div class="node-list">
-    `;
 
-    if (!state.nodes || state.nodes.length === 0) {
-      html += `<div class="card node-empty">Пока здесь пусто. Добавь первый сервер, NAS или сетевое устройство.</div>`;
-    }
-
-    (state.nodes || []).forEach(node => {
-      const status = node.status || 'Подготовка';
-      const stClass = status === 'В работе' ? 'badge-green' : (status === 'Обслуживание' || status === 'Не работает' ? 'badge-red' : 'badge-amber');
-      const nodeSchedules = state.schedules.filter(x => x.node === node.name);
-      const specs = [
-        ['Процессор', node.cpu],
-        ['Оперативная память', node.ram],
-        ['Материнская плата', node.motherboard],
-        ['Видеокарта', node.gpu],
-        ['Накопители', node.disks],
-        ['Операционная система', node.os]
-      ].filter(x => x[1]);
-      const quickSpecs = specs.slice(0, 3);
-      const serverGlyph = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="11" rx="3"/><rect x="8" y="19" width="32" height="11" rx="3"/><rect x="8" y="33" width="32" height="10" rx="3"/><path d="M14 10h.1M14 24h.1M14 38h.1M21 10h13M21 24h13M21 38h13"/></svg>';
-      html += `
-        <article class="node-card">
-          <div class="node-card-head">
-            <div class="node-title-block">
-              <div class="node-title-line">
-                <span class="node-status-dot ${status === 'В работе' ? 'is-green' : status === 'Обслуживание' || status === 'Не работает' ? 'is-red' : 'is-amber'}"></span>
-                <h3 class="node-name">${esc(node.name)}</h3>
-                <button type="button" class="icon-btn node-copy" data-copy-text="${esc(node.name)}" title="Скопировать имя">${copyIconSvg()}</button>
-              </div>
-              <div class="node-role">${esc(node.role || 'Назначение не указано')}</div>
-            </div>
-            <span class="badge ${stClass}">${esc(status)}</span>
-          </div>
-
-          <div class="node-overview">
-            <div class="node-glyph">${serverGlyph}</div>
-            <div class="node-quick-specs">
-              ${quickSpecs.length ? quickSpecs.map((x,i) => `
-                <div class="node-spec-row">
-                  <span class="node-spec-symbol">${['CPU','RAM','MB'][i]}</span>
-                  <span class="node-spec-value">${esc(x[1])}</span>
-                </div>`).join('') : '<div class="node-no-specs">Характеристики пока не заполнены</div>'}
-              ${node.ip ? `<div class="node-ip-line"><span>IP</span><span>${esc(node.ip)}</span><button type="button" class="icon-btn" data-copy-text="${esc(node.ip)}" title="Скопировать IP">${copyIconSvg()}</button></div>` : ''}
-            </div>
-          </div>
-
-          ${node.os && !quickSpecs.some(x => x[0] === 'Операционная система') ? `<div class="node-os-line">${esc(node.os)}</div>` : ''}
-          ${nodeSchedules.length ? `<div class="node-schedule-hint"><span class="node-schedule-mark"></span>${nodeSchedules.length} регламент(а) привязано к узлу</div>` : ''}
-
-          <div class="node-card-actions">
-            <button type="button" class="node-details-btn" data-node-details="${node.id}">Подробнее <span>→</span></button>
-            <button type="button" class="icon-btn node-edit-btn" data-edit-node="${node.id}" title="Изменить сервер">${editIconSvg()}</button>
-          </div>
-        </article>
-      `;
-    });
-
-    html += `</div>`;
-    container.innerHTML = html;
-
-    document.getElementById('btnAddNode').onclick = () => openNodeModal(null);
-    container.querySelectorAll('[data-copy-text]').forEach(btn => {
-      btn.onclick = () => copyText(btn.dataset.copyText, btn);
-    });
-    container.querySelectorAll('[data-edit-node]').forEach(btn => {
-      btn.onclick = () => openNodeModal(btn.dataset.editNode);
-    });
-    container.querySelectorAll('[data-node-details]').forEach(btn => {
-      btn.onclick = () => openNodeDetails(btn.dataset.nodeDetails);
-    });
+  function renderNodes(container){
+    container.innerHTML='<div class="section-head"><div><div class="section-title">Инфраструктура</div><div class="hub-caption">'+state.nodes.length+' устройств · статусы вручную</div></div><button class="btn-pill btn-primary" id="btnAddNode">+ Добавить</button></div><div class="hub-grid node-tiles '+(prefs.layout==='list'?'list':'')+'">'+state.nodes.map(nodeTile).join('')+'</div>'+(state.nodes.length?'':empty('Добавьте первый сервер, NAS или сетевое устройство.'));
+    document.getElementById('btnAddNode').onclick=()=>openNodeModal(null);wireActions(container);
   }
 
   function openNodeDetails(nodeId) {
@@ -1555,7 +1579,7 @@
         <div><div class="modal-title">${esc(node.name)}</div><div class="node-detail-role">${esc(node.role || 'Назначение не указано')}</div></div>
         <button type="button" class="icon-btn" data-close-modal>✕</button>
       </div>
-      <div class="node-detail-status"><span class="badge ${statusClass}">${esc(status)}</span></div>
+      <div class="node-detail-status"><span class="badge ${statusClass}">${esc(status)}</span> <button class="btn-pill" id="nodeFavorite">${node.favorite ? "★ Закреплён" : "☆ Закрепить"}</button><div class="hub-caption">Статус указан вручную</div></div>
       <div class="node-detail-list">
         ${rows.filter(x => x[1]).map(x => `<div class="node-detail-row"><div class="node-detail-label">${esc(x[0])}</div><div class="node-detail-value">${esc(x[1])}</div>${x[0] === 'IP / Адрес доступа' ? `<button type="button" class="icon-btn" data-copy-text="${esc(x[1])}">${copyIconSvg()}</button>` : ''}</div>`).join('')}
         ${!rows.some(x => x[1]) ? '<div class="node-no-specs">Характеристики ещё не добавлены. Нажми «Изменить», чтобы заполнить профиль.</div>' : ''}
@@ -1563,131 +1587,65 @@
       ${schedules.length ? `<div class="node-detail-section">Регламенты на этом узле</div><div class="node-detail-list">${schedules.map(x => `<div class="node-detail-row"><div><div class="node-detail-value">${esc(x.title)}</div><div class="node-detail-label">${esc(x.when)}</div></div><span class="badge badge-green">${esc(x.status || 'Активно')}</span></div>`).join('')}</div>` : ''}
       <div class="modal-actions"><button type="button" class="btn-full primary" id="nodeDetailsEdit">Изменить характеристики</button></div>
     `);
+    document.getElementById('nodeFavorite').onclick=()=>{node.favorite=!node.favorite;saveState();openNodeDetails(node.id);};
     document.getElementById('nodeDetailsEdit').onclick = () => openNodeModal(node.id);
     document.querySelectorAll('.modal-sheet [data-copy-text]').forEach(btn => {
       btn.onclick = () => copyText(btn.dataset.copyText, btn);
     });
   }
 
-  function renderSchedules(container) {
-    const nodes = ['Все', ...new Set(state.schedules.map(s => s.node))];
-    const list = nodeFilter === 'Все' ? state.schedules : state.schedules.filter(s => s.node === nodeFilter);
 
-    let html = `
-      <div class="section-head">
-        <div class="section-title">Регламенты и бэкапы</div>
-        <div class="head-btns">
-          <button type="button" class="btn-pill btn-ai" data-ai-import>От ИИ</button>
-          <button type="button" class="btn-pill btn-primary" id="btnAddSchedule">+ Регламент</button>
-        </div>
-      </div>
-      <div class="filter-bar">
-        ${nodes.map(n => `<button type="button" class="filter-chip ${nodeFilter === n ? 'active' : ''}" data-filter="${esc(n)}">${esc(n)}</button>`).join('')}
-      </div>
-      <div class="cards-grid">
-    `;
-
-    list.forEach(s => {
-      const stClass = s.status === 'Активно' ? 'badge-green' : 'badge-amber';
-      html += `
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">${esc(s.title)}</div>
-            <span class="badge ${stClass}">${esc(s.status)}</span>
-          </div>
-          <div class="badges-row">
-            <span class="badge">${esc(s.node)}</span>
-            <span class="badge badge-muted">${s.mode === 'manual' ? 'Ручной запуск' : 'По расписанию'}</span>
-          </div>
-          ${s.command ? `
-            <div class="info-box">
-              <div class="info-label"><span>Задача / Команда</span></div>
-              <div class="mono">${esc(s.command)}</div>
-            </div>
-          ` : ''}
-          <div class="schedule-box">
-            <div class="schedule-info">
-              <div class="schedule-kicker">Периодичность</div>
-              <div class="schedule-time">${esc(s.when)}</div>
-            </div>
-            <button type="button" class="btn-pill" data-edit-sch="${s.id}">Изменить</button>
-          </div>
-        </div>
-      `;
-    });
-
-    html += `</div>`;
-    container.innerHTML = html;
-
-    document.getElementById('btnAddSchedule').onclick = () => openScheduleModal(null);
-    container.querySelectorAll('[data-filter]').forEach(btn => {
-      btn.onclick = () => { nodeFilter = btn.dataset.filter; render(); };
-    });
-    container.querySelectorAll('[data-edit-sch]').forEach(btn => {
-      btn.onclick = () => openScheduleModal(btn.dataset.editSch);
-    });
+  let scheduleView='group',calendarDate=new Date(),calendarDay=calendarDate.getDate();
+  function scheduleMatches(s,d){
+    if(s.mode==='manual')return false;
+    const w=normalizeSearch(s.when),day=d.getDay();
+    if(/ежеднев|каждый день|daily/.test(w))return true;
+    const weekdays=['воскрес','понедель','вторник','сред','четвер','пятниц','суббот'];
+    if(weekdays.some(x=>w.includes(x)))return w.includes(weekdays[day]);
+    return false;
+  }
+  function renderSchedules(c){
+    const names=[...new Set(state.schedules.map(s=>s.node||'Без устройства'))];
+    const list=state.schedules.filter(s=>nodeFilter==='Все'||(s.node||'Без устройства')===nodeFilter);
+    const row=s=>'<button class="hub-row" data-hub-action="schedule" data-hub-id="'+esc(s.id)+'" style="--node-color:'+colorForName(s.node)+'">'+glyph('tools')+'<span class="hub-row-main"><strong>'+esc(s.title)+'</strong><span class="hub-caption">'+esc(s.when)+' · '+esc(s.status||'')+'</span></span><span class="hub-arrow">›</span></button>';
+    let html='<div class="section-head"><div class="section-title">Регламенты</div><button class="btn-pill btn-primary" id="btnAddSchedule">+ Добавить</button></div>'+toolTabs('schedules')+'<div class="filter-bar">'+['Все',...names].map(n=>'<button class="filter-chip '+(nodeFilter===n?'active':'')+'" data-filter="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div><div class="hub-tabs"><button data-view="group" class="'+(scheduleView==='group'?'active':'')+'">По серверам</button><button data-view="calendar" class="'+(scheduleView==='calendar'?'active':'')+'">Календарь</button></div>';
+    if(scheduleView==='group'){
+      html+=names.filter(n=>nodeFilter==='Все'||nodeFilter===n).map(n=>'<details open class="hub-group" style="--node-color:'+colorForName(n)+'"><summary>'+glyph('nodes')+'<span class="hub-row-main"><strong class="hub-accent">'+esc(n)+'</strong><span class="hub-caption">'+list.filter(s=>(s.node||'Без устройства')===n).length+' регл.</span></span><span class="hub-arrow">⌄</span></summary>'+list.filter(s=>(s.node||'Без устройства')===n).map(row).join('')+'</details>').join('')||empty('Нет регламентов');
+    }else{
+      const y=calendarDate.getFullYear(),m=calendarDate.getMonth(),days=new Date(y,m+1,0).getDate(),offset=(new Date(y,m,1).getDay()+6)%7;
+      const heading=calendarDate.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+      html+='<div class="card"><div class="hub-date"><button class="icon-btn" data-month="-1">‹</button><strong>'+esc(heading)+'</strong><button class="icon-btn" data-month="1">›</button></div><div class="hub-calendar">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<small>'+x+'</small>').join('')+'<span></span>'.repeat(offset)+Array.from({length:days},(_,i)=>{const d=i+1,count=list.filter(s=>s.status==='Активно'&&scheduleMatches(s,new Date(y,m,d))).length;return '<button class="'+(d===calendarDay?'active':'')+'" data-day="'+d+'">'+d+(count?'<small>• '+count+'</small>':'')+'</button>';}).join('')+'</div></div><div class="hub-section">'+calendarDay+' · Запланированные работы</div><div class="hub-list">'+(list.filter(s=>s.status==='Активно'&&scheduleMatches(s,new Date(y,m,calendarDay))).map(s=>'<div class="hub-group" style="--node-color:'+colorForName(s.node)+'"><strong class="hub-accent">'+esc(s.node)+'</strong>'+row(s)+'</div>').join('')||empty('Нет распознанных регулярных работ на эту дату.'))+'</div><div class="hub-caption">Календарь распознаёт ежедневные и еженедельные расписания по тексту. Остальные регламенты доступны в списке.</div>';
+    }
+    c.innerHTML=html;c.querySelector('#btnAddSchedule').onclick=()=>openScheduleModal(null);
+    c.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{nodeFilter=b.dataset.filter;render()});
+    c.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{scheduleView=b.dataset.view;render()});
+    c.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{calendarDate=new Date(calendarDate.getFullYear(),calendarDate.getMonth()+Number(b.dataset.month),1);calendarDay=1;render()});
+    c.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{calendarDay=Number(b.dataset.day);render()});wireActions(c);
   }
 
-  function renderScripts(container) {
-    const tags = ['Все', ...new Set(state.scripts.map(s => s.tag || 'Общее'))];
-    const list = scriptTagFilter === 'Все' ? state.scripts : state.scripts.filter(s => (s.tag || 'Общее') === scriptTagFilter);
 
-    let html = `
-      <div class="section-head">
-        <div class="section-title">Рабочие скрипты</div>
-        <div class="head-btns">
-          <button type="button" class="btn-pill btn-ai" data-ai-import>От ИИ</button>
-          <button type="button" class="btn-pill btn-primary" id="btnAddScript">+ Скрипт</button>
-        </div>
-      </div>
-      <div class="filter-bar">
-        ${tags.map(tg => `<button type="button" class="filter-chip ${scriptTagFilter === tg ? 'active' : ''}" data-sfilter="${esc(tg)}">${esc(tg)}</button>`).join('')}
-      </div>
-      <div class="cards-grid">
-    `;
-
-    list.forEach(scr => {
-      const linkedSch = scr.scheduleId ? state.schedules.find(x => x.id === scr.scheduleId) : null;
-      html += `
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">${esc(scr.title)}</div>
-            <span class="badge">${esc(scr.tag || 'Скрипт')}</span>
-          </div>
-          <div class="badges-row">
-            ${scr.node ? `<span class="badge badge-muted">${esc(scr.node)}</span>` : ''}
-            ${linkedSch ? `<span class="badge badge-green">${esc(linkedSch.when)}</span>` : ''}
-          </div>
-          <div class="info-box">
-            <div class="info-label">
-              <span>Код / Команда</span>
-              <button type="button" class="icon-btn" data-copy-scr="${scr.id}" title="Скопировать код">${copyIconSvg()}</button>
-            </div>
-            <div class="mono">${esc(scr.code)}</div>
-          </div>
-          <div class="card-footer">
-            <button type="button" class="btn-pill" data-edit-scr="${scr.id}">Изменить</button>
-          </div>
-        </div>
-      `;
-    });
-
-    html += `</div>`;
-    container.innerHTML = html;
-
-    document.getElementById('btnAddScript').onclick = () => openScriptModal(null);
-    container.querySelectorAll('[data-sfilter]').forEach(btn => {
-      btn.onclick = () => { scriptTagFilter = btn.dataset.sfilter; render(); };
-    });
-    container.querySelectorAll('[data-copy-scr]').forEach(btn => {
-      btn.onclick = () => {
-        const scr = state.scripts.find(x => x.id === btn.dataset.copyScr);
-        if (scr) copyText(scr.code, btn);
-      };
-    });
-    container.querySelectorAll('[data-edit-scr]').forEach(btn => {
-      btn.onclick = () => openScriptModal(btn.dataset.editScr);
-    });
+  let scriptSearch='';
+  function renderScripts(c){
+    const tags=['Все','Избранное',...new Set(state.scripts.map(s=>s.tag||'Общее'))];
+    c.innerHTML='<div class="section-head"><div class="section-title">Скрипты</div><button class="btn-pill btn-primary" id="btnAddScript">+ Скрипт</button></div>'+toolTabs('scripts')+'<input class="search-input" id="scriptSearch" value="'+esc(scriptSearch)+'" placeholder="Поиск по названию, коду, узлу…"><div class="filter-bar" style="margin-top:10px">'+tags.map(t=>'<button class="filter-chip '+(scriptTagFilter===t?'active':'')+'" data-sfilter="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><div class="hub-list" id="scriptRows"></div>';
+    function refresh(){
+      const q=normalizeSearch(scriptSearch).split(' ').filter(Boolean);
+      const list=state.scripts.filter(s=>(scriptTagFilter==='Все'||(scriptTagFilter==='Избранное'?s.favorite:(s.tag||'Общее')===scriptTagFilter))&&q.every(t=>normalizeSearch(JSON.stringify(s)).includes(t)));
+      const out=c.querySelector('#scriptRows');out.innerHTML=list.map(s=>'<div class="hub-row" style="--node-color:'+colorForName(s.node)+'"><button class="hub-row-main" style="text-align:left" data-hub-action="script" data-hub-id="'+esc(s.id)+'"><strong>'+esc(s.title)+'</strong><span class="hub-caption">'+esc(s.description||'')+'</span><div class="hub-accent hub-caption">'+esc(s.tag||'Скрипт')+' · '+esc(s.node||'Без узла')+'</div></button><button aria-label="Избранное" class="hub-fav '+(s.favorite?'on':'')+'" data-fav="'+esc(s.id)+'">'+(s.favorite?'★':'☆')+'</button></div>').join('')||empty('Нет подходящих скриптов');
+      out.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const s=state.scripts.find(x=>x.id===b.dataset.fav);if(s){s.favorite=!s.favorite;saveState();refresh()}});
+      wireActions(out);
+    }
+    c.querySelector('#scriptSearch').oninput=e=>{scriptSearch=e.target.value;refresh()};
+    c.querySelector('#btnAddScript').onclick=()=>openScriptModal(null);
+    c.querySelectorAll('[data-sfilter]').forEach(b=>b.onclick=()=>{scriptTagFilter=b.dataset.sfilter;render()});wireActions(c);refresh();
+  }
+  function openScriptDetails(id){
+    const s=state.scripts.find(x=>x.id===id);if(!s)return;
+    const code=String(s.code||'');
+    const lines=code.split('\n').map((l,i)=>'<div class="hub-code-line"><span>'+(i+1)+'</span><span class="'+(/^\s*(#|\/\/|--|REM\b)/i.test(l)?'comment':/^\s*(Get-|Set-|SELECT\b|FROM\b|function\b|def\b|if\b)/i.test(l)?'keyword':'normal')+'">'+esc(l)+'</span></div>').join('');
+    openModal('<div class="modal-head"><div class="modal-title">'+esc(s.title)+'</div><button class="icon-btn" data-close-modal>✕</button></div><div class="hub-caption">'+esc(s.tag)+' · '+esc(s.node)+'</div><p class="hub-detail-note">'+esc(s.description||'')+'</p><div class="hub-compact"><button class="btn-pill" id="copyScript">Копировать код</button><button class="btn-pill btn-primary" id="editScript">Редактировать</button></div><div class="hub-code">'+lines+'</div><div class="hub-caption">'+code.split('\n').length+' строк · Локальная библиотека</div>');
+    document.getElementById('copyScript').onclick=()=>copyText(code);
+    document.getElementById('editScript').onclick=()=>openScriptModal(s.id);
   }
 
   function openModal(html) {
@@ -1797,7 +1755,7 @@
         </select>
       </div>
       <div class="field">
-        <label>Заметка (необязательно)</label>
+        <label>Описание / заметки (необязательно)</label>
         <textarea id="mTaskNote" style="min-height:60px;" placeholder="IP, пути, команды, детали...">${t ? esc(t.note) : ''}</textarea>
       </div>
       <div class="modal-actions">
@@ -1883,6 +1841,7 @@
       </div>
       <div class="field"><label>IP / Адрес подключения</label><input type="text" id="mNodeIp" value="${val('ip')}" placeholder="192.0.2.10"></div>
 
+      <div class="field"><label>Цвет устройства</label><input type="color" id="mNodeColor" value="${nodeColor(node)}"></div>
       <div class="node-form-section">Характеристики оборудования</div>
       <div class="field"><label>Процессор (CPU)</label><input type="text" id="mNodeCpu" value="${val('cpu')}" placeholder="Например: Intel Xeon / AMD EPYC"></div>
       <div class="field"><label>Оперативная память (RAM)</label><input type="text" id="mNodeRam" value="${val('ram')}" placeholder="Например: 32 ГБ DDR4 ECC"></div>
@@ -1907,6 +1866,7 @@
       if (!name) { showToast('Введите имя узла'); return; }
       const data = {
         name,
+        color: document.getElementById('mNodeColor').value,
         role: document.getElementById('mNodeRole').value.trim(),
         status: document.getElementById('mNodeStatus').value,
         ip: document.getElementById('mNodeIp').value.trim(),
@@ -1922,7 +1882,7 @@
         note: document.getElementById('mNodeNote').value.trim()
       };
       if (!state.nodes) state.nodes = [];
-      if (node) Object.assign(node, data);
+      if (node) { const oldName=node.name; Object.assign(node,data); if(oldName!==name){state.schedules.forEach(x=>{if(x.node===oldName)x.node=name});state.scripts.forEach(x=>{if(x.node===oldName)x.node=name});} }
       else state.nodes.push(Object.assign({ id: 'n_' + Date.now() }, data));
       saveState();
       closeModal();
@@ -2055,6 +2015,7 @@
         </select>
       </div>
       <div class="field">
+        <label>Описание скрипта</label><textarea id="mScrDesc">${scr ? esc(scr.description) : ""}</textarea>
         <label>Код / Команда *</label>
         <textarea id="mScrCode" style="min-height:130px;font-family:monospace;" placeholder="Вставь скрипт или команду...">${scr ? esc(scr.code) : ''}</textarea>
       </div>
@@ -2069,12 +2030,13 @@
       const tag = document.getElementById('mScrTag').value.trim() || 'Скрипт';
       const node = document.getElementById('mScrNode').value.trim();
       const scheduleId = document.getElementById('mScrSch').value;
-      const code = document.getElementById('mScrCode').value.trim();
+      const code = document.getElementById('mScrCode').value;
+      const description = document.getElementById('mScrDesc').value.trim();
       if (!title || !code) { showToast('Заполните название и код'); return; }
       if (scr) {
-        Object.assign(scr, { title, tag, node, scheduleId, code });
+        Object.assign(scr, { title, tag, node, scheduleId, code, description });
       } else {
-        state.scripts.push({ id: 'scr_' + Date.now(), title, tag, node, scheduleId, code });
+        state.scripts.push({ id: 'scr_' + Date.now(), title, tag, node, scheduleId, code, description });
       }
       saveState();
       closeModal();
@@ -2165,7 +2127,7 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed.groups || !parsed.tasks) throw new Error('bad');
-          state = parsed;
+          state = normalizeWorkspace(parsed);
           saveState();
           closeModal();
           render();
@@ -2183,7 +2145,7 @@
       try {
         const parsed = JSON.parse(raw);
         if (!parsed.groups || !parsed.tasks) throw new Error('bad');
-        state = parsed;
+        state = normalizeWorkspace(parsed);
         saveState();
         closeModal();
         render();
@@ -2719,8 +2681,7 @@
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.onclick = () => {
-      currentTab = btn.dataset.tab;
-      render();
+      go(btn.dataset.tab);
     };
   });
 
